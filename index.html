@@ -6,7 +6,7 @@
 <title>Ad Soyad — Grafik Tasarımcı</title>
 <meta name="description" content="Ad Soyad grafik tasarım portfolyosu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 
 <!-- ╔══════════════════════════════════════════════════════════════════╗
      ║  AYARLAR  —  SİTEDEKİ FOTOĞRAF VE PROJELERİ BURADAN DÜZENLE       ║
@@ -29,6 +29,25 @@ const SITE = {
   social: {
     behance:   "https://www.behance.net/kullaniciadin",
     instagram: "https://www.instagram.com/kullaniciadin"
+  },
+
+  // Arka plandaki ince grid: kapatmak için false yap
+  grid: true,
+
+  // Ana sayfanın en üstü (boyanabilir alan)
+  hero: {
+    greeting: "merhaba!",
+    title:    "Portfolyo",
+    lead:     "Markalar için sade, güçlü ve akılda kalan görsel kimlikler tasarlıyorum: logo, afiş, ambalaj ve dijital çalışmalar.",
+    meta:     "Ad Soyad · Grafik Tasarımcı · İstanbul"
+  },
+
+  // Ana sayfadaki çizim alanı (fare ile boyama)
+  // colors: fırçanın sırayla geçeceği renkler | size: fırça kalınlığı (hero genişliğinin oranı)
+  paint: {
+    colors: ["#e4572e", "#f59e0b", "#17bebb", "#7b46f8", "#fa51a2"],
+    size: 0.07,
+    hint: "basılı tut ve çiz"
   },
 
   // category: "logo" | "poster" | "ambalaj" | "sosyal"
@@ -154,15 +173,20 @@ const SITE = {
   --bg:#faf9f7; --surface:#ffffff; --text:#18181b; --muted:#71717a; --border:#e7e5e4;
   --accent:#e4572e; --accent2:#f59e0b; --glow:rgba(228,87,46,.13); --radius:18px;
   --shadow:0 14px 34px -14px rgba(24,24,27,.18);
+  --grid-line:rgba(24,24,27,.065); --grid-major:rgba(24,24,27,.11);
+  --grid-img:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  --grid-size:200px 200px,200px 200px,40px 40px,40px 40px;
 }
 [data-theme="dark"]{
   --bg:#0c0b0a; --surface:#161513; --text:#f5f4f2; --muted:#a1a1aa; --border:#272522;
   --accent:#ff7a4d; --accent2:#fbbf24; --glow:rgba(255,122,77,.14);
   --shadow:0 14px 34px -14px rgba(0,0,0,.7);
+  --grid-line:rgba(255,255,255,.06); --grid-major:rgba(255,255,255,.1);
 }
+[data-grid="off"]{--grid-img:none}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background-color:var(--bg);background-image:var(--grid-img);background-size:var(--grid-size);background-attachment:fixed;color:var(--text);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -188,7 +212,25 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .burger{display:none}
 
 /* hero */
-.hero{padding:90px 0 70px;min-height:88vh;display:flex;align-items:center}
+/* hero: boyanabilir alan.
+   ÖNEMLİ: .hero ve atalarında z-index / transform / opacity kullanma; yazının "difference"
+   karışımı boyayla aynı katmanda olmalı. */
+.hero{position:relative;overflow:hidden;background-color:var(--bg);background-image:var(--grid-img);background-size:var(--grid-size);background-attachment:fixed;min-height:calc(100svh - 64px);display:flex;padding:0;border-bottom:1px solid var(--border);cursor:crosshair;-webkit-user-select:none;user-select:none}
+#paint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-in{position:relative;width:min(1120px,100% - 40px);margin-inline:auto;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:30px 0 clamp(32px,5vw,56px)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.hand{font-family:'Caveat',cursive;font-weight:600;line-height:1}
+.greeting{display:block;font-size:clamp(2rem,4vw,3rem);transform:rotate(-4deg);transform-origin:left center}
+.paint-hint{display:block;font-size:1.4rem;margin-top:10px;transform:rotate(-2deg);transform-origin:left center;transition:opacity .4s}
+.paint-hint.gone{opacity:0}
+.blend{color:#fff;mix-blend-mode:difference}
+.hero-title{font-size:clamp(52px,21vw,270px);font-weight:800;line-height:.9;letter-spacing:-.06em;margin:0 0 0 -.04em}
+.hero-lead{max-width:560px;font-size:clamp(1.02rem,1.6vw,1.2rem);line-height:1.55;margin-top:22px;font-weight:500}
+.hero-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
+.paint-clear{margin-left:auto}
+.hero-meta{font-size:.92rem;font-weight:500}
+.btn.ink{background:var(--text);color:var(--bg);border-color:var(--text)}
+@media (hover:none){.paint-hint,.paint-clear{display:none}}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:.85rem;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
@@ -223,12 +265,12 @@ h1{font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.04;margin:22px 0 16px}
 h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 40px;line-height:1.15}
 
 /* about */
-.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
-.about p{color:var(--muted);margin-bottom:16px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center}
-.stat b{display:block;font-size:2.2rem;font-weight:800;letter-spacing:-.03em}
-.stat span{color:var(--muted);font-size:.9rem}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+#about p{color:var(--muted);margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 8px;text-align:center}
+.stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
+.stat span{color:var(--muted);font-size:.78rem}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -341,6 +383,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 
 @media(max-width:900px){
   .hero-grid,.about-grid,.contact-box{grid-template-columns:1fr}
+  .about-grid{gap:36px}
   .portrait{max-width:300px}
   #profile-slot{order:-1}
   .services{grid-template-columns:1fr 1fr}
@@ -353,7 +396,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
   .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--border);padding:12px;display:none}
   .links.open{display:flex}
 }
-@media(max-width:560px){.services,.more-grid,.pv-grid{grid-template-columns:1fr}.works{columns:1}section{padding:72px 0}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.services,.more-grid,.pv-grid{grid-template-columns:1fr}.works{columns:1}section{padding:72px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -380,6 +423,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
   <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
   <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
 </svg>
 
 <header>
@@ -403,34 +447,40 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 <!-- ============ ANA SAYFA ============ -->
 <main id="home-view">
 <section class="hero" id="home">
-  <div class="container hero-grid">
-    <div>
-      <span class="badge"><i class="dot"></i> Yeni projelere açığım</span>
-      <h1 class="serif">Fikirleri <span class="grad">görsel</span> bir dile çeviriyorum</h1>
-      <div class="typing"><span id="type"></span><span class="cursor"></span></div>
-      <p class="lead">Merhaba, ben Ad Soyad. Markalara kimlik kazandıran logo, afiş, ambalaj ve dijital tasarımlar üreten bir grafik tasarımcıyım.</p>
-      <div class="btns">
-        <a href="#works" class="btn primary">Çalışmalarım</a>
-        <a href="#contact" class="btn">İletişime Geç</a>
+  <canvas id="paint" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-top">
+      <div class="blend">
+        <span class="hand greeting" id="hero-greeting"></span>
+        <span class="hand paint-hint" id="paint-hint" aria-hidden="true"></span>
       </div>
     </div>
-    <div id="profile-slot" class="reveal"></div>
+    <div class="hero-main">
+      <h1 class="hero-title blend" id="hero-title"></h1>
+      <p class="hero-lead blend" id="hero-lead"></p>
+      <div class="hero-row">
+        <a href="#works" class="btn ink">Çalışmalarım <svg><use href="#i-right"/></svg></a>
+        <span class="hero-meta blend" id="hero-meta"></span>
+        <button class="btn paint-clear" id="paint-clear" type="button" hidden aria-label="Çizimi temizle"><svg><use href="#i-reset"/></svg> Çizimi temizle</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="about">
   <div class="container about-grid">
+    <div id="profile-slot" class="reveal"></div>
     <div class="reveal">
       <div class="eyebrow">Hakkımda</div>
       <h2 class="serif">Sade, güçlü ve akılda kalan tasarımlar</h2>
       <p>Marka kimliği, basılı ve dijital tasarım alanlarında çalışıyorum. Her projede amacım; markanın hikâyesini doğru tipografi, renk ve kompozisyonla görünür kılmak.</p>
       <p>Çizim defterim hiç boş kalmaz. Yeni fontlar, afişler ve renk paletleri keşfetmek en büyük ilham kaynağım.</p>
-    </div>
-    <div class="stats reveal">
-      <div class="stat"><b data-count="5" data-suffix="+">0</b><span>Yıl Deneyim</span></div>
-      <div class="stat"><b data-count="120" data-suffix="+">0</b><span>Tamamlanan Proje</span></div>
-      <div class="stat"><b data-count="40" data-suffix="+">0</b><span>Marka</span></div>
-      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>Tutku</span></div>
+      <div class="stats">
+        <div class="stat"><b data-count="5" data-suffix="+">0</b><span>Yıl Deneyim</span></div>
+        <div class="stat"><b data-count="120" data-suffix="+">0</b><span>Proje</span></div>
+        <div class="stat"><b data-count="40" data-suffix="+">0</b><span>Marka</span></div>
+        <div class="stat"><b data-count="100" data-suffix="%">0</b><span>Tutku</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -583,6 +633,12 @@ $('#profile-slot').appendChild(photo(SITE.profile, 'portrait', 'Profil fotoğraf
 $('#lnk-mail').href = 'mailto:' + SITE.email;
 $('#lnk-behance').href = SITE.social.behance;
 $('#lnk-insta').href = SITE.social.instagram;
+if (SITE.grid === false) root.dataset.grid = 'off';
+const HERO = SITE.hero || {};
+$('#hero-greeting').textContent = HERO.greeting || '';
+$('#hero-title').textContent = HERO.title || 'Portfolyo';
+$('#hero-lead').textContent = HERO.lead || '';
+$('#hero-meta').textContent = HERO.meta || '';
 
 /* ---------- beğeni ---------- */
 function getLikes(){ try { return JSON.parse(localStorage.getItem('likes') || '[]'); } catch(e){ return []; } }
@@ -748,16 +804,123 @@ function route(){
 addEventListener('hashchange', route);
 route();
 
-/* ---------- yazma efekti ---------- */
-const words = ['Grafik Tasarımcı', 'Marka Kimliği', 'Tipografi Tutkunu', 'İllüstratör'];
-let w = 0, c = 0, del = false;
-(function type(){
-  const word = words[w];
-  $('#type').textContent = word.slice(0, c);
-  if(!del && c === word.length){ del = true; return setTimeout(type, 1400); }
-  if(del && c === 0){ del = false; w = (w + 1) % words.length; }
-  c += del ? -1 : 1;
-  setTimeout(type, del ? 40 : 85);
+/* ---------- çizim alanı (hero) ----------
+   Masaüstü: fare hero üzerinde gezerken boyar, renk her 260px'de bir sıradakine geçer.
+   Dokunmatik: kaydırmayı bozmamak için fırça kendi kendine gezer, ~5 sn sonra solar. */
+(function(){
+  const hero = $('#home'), cv = $('#paint'), ctx = cv.getContext('2d');
+  const clearBtn = $('#paint-clear'), hint = $('#paint-hint');
+  const cfg = SITE.paint || {};
+  const colors = (cfg.colors && cfg.colors.length) ? cfg.colors : ['#e4572e','#f59e0b','#17bebb','#2e4057','#a609f0'];
+  const ratio = cfg.size || 0.05;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+  const STEP = 260;
+  let W = 0, H = 0, dpr = 1;
+  hint.textContent = cfg.hint || '';
+
+  const brush = () => Math.max(46, Math.min(120, W * ratio));
+  const style = () => { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; };
+
+  function size(){
+    const r = hero.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const nd = Math.min(devicePixelRatio || 1, 2);
+    if (r.width === W && r.height === H && nd === dpr) return;
+    let snap = null;
+    if (W && cv.width){
+      snap = document.createElement('canvas'); snap.width = cv.width; snap.height = cv.height;
+      snap.getContext('2d').drawImage(cv, 0, 0);
+    }
+    W = r.width; H = r.height; dpr = nd;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    if (snap){ ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(snap, 0, 0); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    style();
+  }
+  new ResizeObserver(size).observe(hero);
+  size();
+
+  /* --- masaüstü: basılı tutarak boyama (bas = başlat, bırak = durdur) --- */
+  if (!touch){
+    let last = null, dist = 0, drawing = false;
+    const pos = e => { const r = hero.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+    const color = () => colors[Math.floor(dist / STEP) % colors.length];
+    const painted = () => { clearBtn.hidden = false; hint.classList.add('gone'); };
+    const stop = () => { drawing = false; last = null; };
+
+    hero.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
+      drawing = true; last = pos(e);
+      ctx.fillStyle = color();
+      ctx.beginPath(); ctx.arc(last.x, last.y, brush() / 2, 0, Math.PI * 2); ctx.fill();
+      painted();
+    });
+    hero.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      if (!(e.buttons & 1)) return stop();          // düğme hero dışında bırakıldıysa dur
+      const c = pos(e);
+      if (!last){ last = c; return; }
+      const d = Math.hypot(c.x - last.x, c.y - last.y);
+      if (d < 2) return;
+      dist += d;
+      ctx.strokeStyle = color(); ctx.lineWidth = brush();
+      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(c.x, c.y); ctx.stroke();
+      last = c;
+    });
+    hero.addEventListener('pointerleave', () => { last = null; });
+    addEventListener('pointerup', stop);
+    addEventListener('pointercancel', stop);
+    clearBtn.addEventListener('click', () => {
+      ctx.clearRect(0, 0, W, H);
+      stop(); dist = 0;
+      clearBtn.hidden = true; hint.classList.remove('gone');
+    });
+    return;
+  }
+
+  /* --- dokunmatik: kendi kendine gezen fırça --- */
+  if (reduce) return;
+  const pts = [];
+  let ang = Math.random() * Math.PI * 2, x = 0, y = 0, travelled = 0, target = null, tTimer = 0, raf = 0, ready = false;
+  hero.addEventListener('pointerdown', e => {
+    const r = hero.getBoundingClientRect();
+    target = {x: e.clientX - r.left, y: e.clientY - r.top};
+    clearTimeout(tTimer); tTimer = setTimeout(() => target = null, 1600);
+  }, {passive:true});
+
+  function turnToward(tx, ty, k){
+    let diff = Math.atan2(ty - y, tx - x) - ang;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    ang += diff * k;
+  }
+  function frame(ts){
+    raf = requestAnimationFrame(frame);
+    if (!W) return;
+    if (!ready){ x = W * .3; y = H * .5; ready = true; }
+    ang += Math.sin(ts / 650) * .045;
+    if (target) turnToward(target.x, target.y, .06);
+    const m = 40;
+    if (x < m || x > W - m || y < m || y > H - m) turnToward(W / 2, H / 2, .08);
+    const v = 2.6;
+    x += Math.cos(ang) * v; y += Math.sin(ang) * v; travelled += v;
+    pts.push({x, y, t: ts, c: travelled});
+    while (pts.length && ts - pts[0].t > 5000) pts.shift();
+    ctx.clearRect(0, 0, W, H);
+    const base = brush();
+    for (let i = 1; i < pts.length; i++){
+      const a = pts[i - 1], b = pts[i], age = (ts - b.t) / 5000;
+      const grow = Math.min(1, (i / pts.length) * 4 + .15);
+      ctx.strokeStyle = colors[Math.floor(b.c / STEP) % colors.length];
+      ctx.lineWidth = Math.max(1, base * (1 - age) * grow);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+  }
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting && !document.hidden){ if (!raf) raf = requestAnimationFrame(frame); }
+    else { cancelAnimationFrame(raf); raf = 0; }
+  }).observe(hero);
 })();
 
 /* ---------- scroll ---------- */
