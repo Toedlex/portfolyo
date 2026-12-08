@@ -7,6 +7,148 @@
 <meta name="description" content="Ad Soyad grafik tasarım portfolyosu">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║  AYARLAR  —  SİTEDEKİ FOTOĞRAF VE PROJELERİ BURADAN DÜZENLE       ║
+     ╚══════════════════════════════════════════════════════════════════╝
+     • Fotoğraf yolu olarak ya dosya adı (images/kapak.jpg)
+       ya da internet adresi (https://...) yazabilirsin.
+     • Dosyayı bulamazsa sitede kesikli çizgili boş kutu görünür.
+     • Yeni proje eklemek için bir projeyi kopyalayıp yapıştırman yeterli
+       (id her proje için farklı olmalı, boşluksuz yaz).
+-->
+<script>
+const SITE = {
+
+  email: "merhaba@ornek.com",
+
+  // Profil fotoğrafın (ana sayfa)
+  profile: "images/profil.jpg",
+
+  // Sosyal medya linkleri
+  social: {
+    behance:   "https://www.behance.net/kullaniciadin",
+    instagram: "https://www.instagram.com/kullaniciadin"
+  },
+
+  // category: "logo" | "poster" | "ambalaj" | "sosyal"
+  // ratio (kapak oranı): "r-sq" kare | "r-tall" dikey 4:5 | "r-wide" yatay | "r-poster" dikey 3:4
+  // blocks türleri:
+  //   { type:"text",  title:"Başlık", text:"Paragraf..." }
+  //   { type:"image", src:"images/x.jpg", ratio:"r-wide", caption:"İsteğe bağlı alt yazı" }
+  //   { type:"grid",  images:["images/a.jpg","images/b.jpg"], ratio:"r-sq" }   (yan yana iki görsel)
+  projects: [
+
+    {
+      id: "kafe-kimligi",
+      title: "Moka Kafe Marka Kimliği",
+      category: "logo", categoryName: "Logo & Marka",
+      year: "2025", client: "Moka Kafe", role: "Marka Kimliği, Logo, Menü",
+      tools: ["Illustrator", "Photoshop", "InDesign"],
+      summary: "Mahalle kafesi için sıcak, samimi ve akılda kalıcı bir marka kimliği tasarladım.",
+      cover: "images/kafe/kapak.jpg", ratio: "r-sq", likes: 128,
+      colors: ["#6f4e37", "#e4572e", "#f4f1ea", "#2e4057"],
+      tags: ["Logo", "Marka", "Kafe", "Menü"],
+      blocks: [
+        { type: "text", title: "Brief", text: "Moka Kafe, mahalle kültürünü modern bir dille buluşturmak istiyordu. Hedef; hem genç hem de yetişkin kitleye hitap eden, sıcak ve davetkâr bir kimlik oluşturmaktı." },
+        { type: "image", src: "images/kafe/1.jpg", ratio: "r-wide", caption: "Ana logo ve logo varyasyonları" },
+        { type: "grid", images: ["images/kafe/2.jpg", "images/kafe/3.jpg"], ratio: "r-sq" },
+        { type: "text", title: "Süreç", text: "Kahve çekirdeğinin organik formundan yola çıkarak elle çizilmiş bir amblem oluşturdum. Renk paleti toprak tonları ve canlı bir turuncu vurguyla dengelendi." },
+        { type: "image", src: "images/kafe/4.jpg", ratio: "r-wide", caption: "Menü ve bardak uygulamaları" }
+      ]
+    },
+
+    {
+      id: "festival-afisi",
+      title: "Müzik Festivali Afişi",
+      category: "poster", categoryName: "Afiş",
+      year: "2025", client: "Yaz Festivali", role: "Afiş, Görsel Kampanya",
+      tools: ["Illustrator", "Photoshop"],
+      summary: "Cesur tipografi ve canlı renklerle hazırlanan festival kampanyası.",
+      cover: "images/festival/kapak.jpg", ratio: "r-poster", likes: 204,
+      colors: ["#ff4d6d", "#ffd166", "#06d6a0", "#073b4c"],
+      tags: ["Afiş", "Tipografi", "Festival"],
+      blocks: [
+        { type: "text", title: "Konsept", text: "Müziğin ritmini yansıtan dalgalı formlar ve büyük tipografi ile enerjik bir afiş dizisi oluşturdum." },
+        { type: "image", src: "images/festival/1.jpg", ratio: "r-wide", caption: "Ana afiş" },
+        { type: "grid", images: ["images/festival/2.jpg", "images/festival/3.jpg"], ratio: "r-poster" },
+        { type: "image", src: "images/festival/4.jpg", ratio: "r-wide", caption: "Açık hava uygulamaları" }
+      ]
+    },
+
+    {
+      id: "cay-ambalaji",
+      title: "Organik Çay Ambalajı",
+      category: "ambalaj", categoryName: "Ambalaj",
+      year: "2024", client: "Yeşil Yaprak", role: "Ambalaj, İllüstrasyon",
+      tools: ["Illustrator", "Photoshop"],
+      summary: "Doğal ürünleri anlatan el çizimi illüstrasyonlarla zenginleştirilmiş ambalaj serisi.",
+      cover: "images/cay/kapak.jpg", ratio: "r-wide", likes: 96,
+      colors: ["#588157", "#a3b18a", "#dad7cd", "#344e41"],
+      tags: ["Ambalaj", "İllüstrasyon", "Organik"],
+      blocks: [
+        { type: "text", title: "Yaklaşım", text: "Her çay çeşidi için ayrı bir bitki illüstrasyonu çizdim. Seri bütünlüğü ortak bir kompozisyon ve renk sistemiyle sağlandı." },
+        { type: "image", src: "images/cay/1.jpg", ratio: "r-wide", caption: "Ambalaj ailesi" },
+        { type: "grid", images: ["images/cay/2.jpg", "images/cay/3.jpg"], ratio: "r-sq" },
+        { type: "image", src: "images/cay/4.jpg", ratio: "r-wide", caption: "Açık kutu detayı" }
+      ]
+    },
+
+    {
+      id: "sosyal-medya-seti",
+      title: "Sosyal Medya Seti",
+      category: "sosyal", categoryName: "Sosyal Medya",
+      year: "2025", client: "Fit Studio", role: "Sosyal Medya Tasarımı",
+      tools: ["Photoshop", "Figma"],
+      summary: "Tutarlı ve güçlü bir görünüm için hazırlanan post ve hikâye şablonları.",
+      cover: "images/sosyal/kapak.jpg", ratio: "r-tall", likes: 77,
+      colors: ["#7209b7", "#f72585", "#4cc9f0", "#f8f9fa"],
+      tags: ["Sosyal Medya", "Şablon", "Kampanya"],
+      blocks: [
+        { type: "text", title: "Hedef", text: "Marka hesabının akışını tek bakışta tanınır kılan, düzenli ve enerjik bir görsel dil oluşturmak." },
+        { type: "grid", images: ["images/sosyal/1.jpg", "images/sosyal/2.jpg"], ratio: "r-tall" },
+        { type: "image", src: "images/sosyal/3.jpg", ratio: "r-wide", caption: "Hikâye ve post şablonları" }
+      ]
+    },
+
+    {
+      id: "mimarlik-logosu",
+      title: "Mimarlık Ofisi Logosu",
+      category: "logo", categoryName: "Logo & Marka",
+      year: "2024", client: "Çizgi Mimarlık", role: "Logo, Kurumsal Kimlik",
+      tools: ["Illustrator"],
+      summary: "Geometrik çizgilerden doğan sade ve güçlü bir kurumsal logo.",
+      cover: "images/mimarlik/kapak.jpg", ratio: "r-wide", likes: 63,
+      colors: ["#222222", "#d4a373", "#f1f1f1"],
+      tags: ["Logo", "Kurumsal", "Geometrik"],
+      blocks: [
+        { type: "text", title: "Fikir", text: "Bir mimari planın çizgilerini anımsatan minimal bir sembol tasarladım. Logo, her ölçekte net okunacak şekilde optimize edildi." },
+        { type: "image", src: "images/mimarlik/1.jpg", ratio: "r-wide", caption: "Logo ve yapı sistemi" },
+        { type: "grid", images: ["images/mimarlik/2.jpg", "images/mimarlik/3.jpg"], ratio: "r-sq" }
+      ]
+    },
+
+    {
+      id: "sergi-dizisi",
+      title: "Sergi Görsel Dizisi",
+      category: "poster", categoryName: "Afiş",
+      year: "2024", client: "Modern Sanat Galerisi", role: "Afiş Serisi",
+      tools: ["Illustrator", "InDesign"],
+      summary: "Sade kompozisyonlar ve güçlü tipografiyle hazırlanan sergi afiş serisi.",
+      cover: "images/sergi/kapak.jpg", ratio: "r-sq", likes: 85,
+      colors: ["#0b090a", "#e5383b", "#f5f3f4"],
+      tags: ["Afiş", "Sergi", "Tipografi"],
+      blocks: [
+        { type: "text", title: "Seri", text: "Her sergi için aynı grid sistemini kullanıp farklı bir renk ve form vurgusu ekledim; böylece seri bütünlüklü ama çeşitli kaldı." },
+        { type: "image", src: "images/sergi/1.jpg", ratio: "r-wide" },
+        { type: "grid", images: ["images/sergi/2.jpg", "images/sergi/3.jpg"], ratio: "r-poster" }
+      ]
+    }
+
+  ]
+};
+</script>
+
 <style>
 :root{
   --bg:#faf9f7; --surface:#ffffff; --text:#18181b; --muted:#71717a; --border:#e7e5e4;
@@ -22,7 +164,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+button{font-family:inherit}
 svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
 .container{width:min(1120px,100% - 40px);margin-inline:auto}
 section{padding:96px 0}
 .serif{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.02em}
@@ -48,32 +192,33 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:.85rem;color:var(--muted)}
 .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 h1{font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.04;margin:22px 0 16px}
 .typing{font-size:clamp(1.1rem,2.4vw,1.45rem);font-weight:600;min-height:2em}
 .cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:middle;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .lead{color:var(--muted);max-width:520px;margin:12px 0 30px;font-size:1.05rem}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:.25s;font-family:inherit;color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:.25s;color:var(--text)}
 .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border:none}
+.btn.sm{padding:9px 16px;font-size:.88rem;border-radius:10px}
 
-/* fotoğraf alanları */
-.photo{position:relative;overflow:hidden;background:var(--surface);cursor:pointer}
+/* fotoğraf kutuları (sadece görüntüleme) */
+.photo{position:relative;overflow:hidden;background:var(--surface)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transition:transform .6s}
 .photo.has img{display:block}
-.photo .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:.82rem;text-align:center;padding:14px;
-  background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--border) 55%,transparent) 12px 13px);border:1.5px dashed var(--border);border-radius:inherit;transition:.25s}
-.photo .ph svg{font-size:1.8rem;color:var(--accent)}
+.photo.has{cursor:zoom-in}
+.photo .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:.8rem;text-align:center;padding:14px;
+  background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--border) 55%,transparent) 12px 13px);border:1.5px dashed var(--border);border-radius:inherit}
+.photo .ph svg{font-size:1.7rem;color:var(--accent)}
 .photo .ph b{color:var(--text);font-weight:600}
-.photo .ph small{opacity:.8}
+.photo .ph small{opacity:.85;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;word-break:break-all}
 .photo.has .ph{display:none}
-.photo:not(.has):hover .ph{border-color:var(--accent);color:var(--text)}
 .portrait{aspect-ratio:4/5;border-radius:28px;box-shadow:var(--shadow);transform:rotate(2deg);transition:.4s}
 .portrait:hover{transform:rotate(0)}
+.r-sq{aspect-ratio:1}.r-tall{aspect-ratio:4/5}.r-wide{aspect-ratio:16/10}.r-poster{aspect-ratio:3/4}
 
-/* titles */
 .eyebrow{color:var(--accent);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
 h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 40px;line-height:1.15}
 
@@ -101,30 +246,27 @@ h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 40px;line-height:1.15}
 .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
 .palette{display:flex;gap:10px;margin-top:36px;align-items:center;flex-wrap:wrap}
 .palette small{color:var(--muted);margin-right:6px}
-.swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border);cursor:pointer;transition:.2s;position:relative}
+.swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border);cursor:pointer;transition:.2s}
 .swatch:hover{transform:scale(1.18)}
 
 /* works */
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:-16px 0 28px}
-.filter{padding:8px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-family:inherit;font-size:.9rem;transition:.2s}
+.filter{padding:8px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:.9rem;transition:.2s}
 .filter.active,.filter:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
 .works{columns:3;column-gap:22px}
-.work{break-inside:avoid;margin-bottom:22px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);overflow:hidden;transition:.3s}
+.work{display:block;break-inside:avoid;margin-bottom:22px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);overflow:hidden;transition:.3s;position:relative}
 .work:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.work .photo{border-radius:0}
+.work .photo{cursor:pointer}
 .work .photo.has:hover img{transform:scale(1.05)}
-.r-sq{aspect-ratio:1}.r-tall{aspect-ratio:4/5}.r-wide{aspect-ratio:16/11}.r-poster{aspect-ratio:3/4}
-.work .info{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.work .view{position:absolute;top:12px;right:12px;z-index:2;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:6px 12px;font-size:.78rem;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(-6px);transition:.25s;backdrop-filter:blur(6px)}
+.work:hover .view{opacity:1;transform:none}
+.work .info{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .work h3{font-size:1rem}
 .work small{color:var(--muted);font-size:.8rem}
-.work .go{color:var(--muted);transition:.2s}
-.work:hover .go{color:var(--accent);transform:translate(2px,-2px)}
+.likes{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.likes.on{color:var(--accent)}
+.likes.on svg{fill:var(--accent)}
 .work.hide{display:none}
-
-/* lightbox */
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:400;padding:30px;cursor:zoom-out}
-#lb.open{display:flex}
-#lb img{max-width:100%;max-height:90vh;border-radius:12px}
 
 /* timeline */
 .timeline{border-left:2px solid var(--border);margin-left:8px;padding-left:28px}
@@ -144,7 +286,52 @@ input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(-
 textarea{min-height:120px;resize:vertical}
 footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
 
-#toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:12px 22px;border-radius:12px;opacity:0;transition:.4s;z-index:500;font-size:.92rem}
+/* ====== PROJE SAYFASI (Behance tarzı) ====== */
+#project-view{animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pv{padding:36px 0 90px}
+.pv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px;flex-wrap:wrap}
+.pv-actions{display:flex;gap:8px}
+.pv-head{max-width:820px}
+.pv-head .cat{display:inline-block;color:var(--accent);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.pv-head h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 14px}
+.pv-head p{color:var(--muted);font-size:1.08rem}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;margin:30px 0}
+.meta small{display:block;color:var(--muted);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.meta b{font-weight:600;font-size:.95rem}
+.pv-canvas{background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:clamp(14px,3vw,34px);display:grid;gap:clamp(14px,3vw,34px)}
+.pv-canvas .photo{border-radius:14px}
+.pv-canvas figure{margin:0}
+.pv-canvas figcaption{color:var(--muted);font-size:.85rem;margin-top:10px;text-align:center}
+.pv-text{max-width:680px;margin:14px auto;text-align:left}
+.pv-text h3{font-size:1.5rem;margin-bottom:8px}
+.pv-text p{color:var(--muted);font-size:1.02rem}
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,34px)}
+.pv-colors{display:flex;gap:0;border-radius:14px;overflow:hidden;height:64px}
+.pv-colors span{flex:1;display:grid;place-items:end start;padding:8px 10px;font-size:.72rem;font-family:ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);cursor:pointer;transition:flex .3s}
+.pv-colors span:hover{flex:1.6}
+.pv-end{display:flex;flex-direction:column;align-items:center;gap:16px;margin:50px 0 20px;text-align:center}
+.like-big{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-weight:600;font-size:1rem;color:var(--text);transition:.25s}
+.like-big:hover{transform:translateY(-2px);border-color:var(--accent)}
+.like-big svg{font-size:1.2rem}
+.like-big.on{color:var(--accent);border-color:var(--accent)}
+.like-big.on svg{fill:var(--accent)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tags span{padding:5px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.82rem}
+.creator{display:flex;align-items:center;gap:16px;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-top:30px;flex-wrap:wrap}
+.creator .who{display:flex;align-items:center;gap:14px}
+.avatar-s{width:52px;height:52px;border-radius:50%;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-weight:700}
+.avatar-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+.more{margin-top:70px}
+.more h2{font-size:1.6rem;margin-bottom:22px}
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.more-grid .work{margin:0}
+
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:400;padding:30px;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:90vh;border-radius:12px}
+#toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:12px 22px;border-radius:12px;opacity:0;transition:.4s;z-index:500;font-size:.92rem;pointer-events:none}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #top{position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:.3s;z-index:150}
 #top.show{opacity:1;pointer-events:auto}
@@ -154,16 +341,19 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 
 @media(max-width:900px){
   .hero-grid,.about-grid,.contact-box{grid-template-columns:1fr}
-  .portrait{max-width:300px;order:-1}
+  .portrait{max-width:300px}
+  #profile-slot{order:-1}
   .services{grid-template-columns:1fr 1fr}
   .skills{grid-template-columns:1fr}
   .works{columns:2}
+  .meta{grid-template-columns:1fr 1fr}
+  .more-grid{grid-template-columns:1fr 1fr}
   .contact-box{padding:28px}
   .burger{display:grid}
   .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--border);padding:12px;display:none}
   .links.open{display:flex}
 }
-@media(max-width:560px){.services{grid-template-columns:1fr}.works{columns:1}section{padding:72px 0}}
+@media(max-width:560px){.services,.more-grid,.pv-grid{grid-template-columns:1fr}.works{columns:1}section{padding:72px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -171,7 +361,6 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 <div id="progress"></div>
 <div id="glow"></div>
 
-<!-- Sembol tanımları -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-5L5 21"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
@@ -179,7 +368,12 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3ZM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5ZM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol>
   <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
@@ -206,7 +400,8 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
   </nav>
 </header>
 
-<main>
+<!-- ============ ANA SAYFA ============ -->
+<main id="home-view">
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div>
@@ -219,11 +414,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
         <a href="#contact" class="btn">İletişime Geç</a>
       </div>
     </div>
-    <!-- PROFİL FOTOĞRAFI: images/profil.jpg -->
-    <div class="photo portrait reveal" data-file="images/profil.jpg" data-label="Profil fotoğrafı">
-      <img alt="Ad Soyad portre">
-      <div class="ph"><svg><use href="#i-img"/></svg><b>Profil fotoğrafı ekle</b><small>Tıkla ve seç</small></div>
-    </div>
+    <div id="profile-slot" class="reveal"></div>
   </div>
 </section>
 
@@ -299,34 +490,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
       <button class="filter" data-f="ambalaj">Ambalaj</button>
       <button class="filter" data-f="sosyal">Sosyal Medya</button>
     </div>
-
-    <!-- Her kartın "data-file" değerine kendi fotoğraf yolunu yazabilirsin -->
-    <div class="works">
-      <article class="work" data-c="logo">
-        <div class="photo r-sq" data-file="images/proje-1.jpg" data-label="Kapak fotoğrafı"><img alt="Marka kimliği çalışması"><div class="ph"><svg><use href="#i-img"/></svg><b>Kapak fotoğrafı ekle</b><small>1:1 kare önerilir</small></div></div>
-        <div class="info"><div><h3>Kafe Marka Kimliği</h3><small>Logo & Marka</small></div><span class="go"><svg><use href="#i-arrow"/></svg></span></div>
-      </article>
-      <article class="work" data-c="poster">
-        <div class="photo r-poster" data-file="images/proje-2.jpg" data-label="Kapak fotoğrafı"><img alt="Afiş çalışması"><div class="ph"><svg><use href="#i-img"/></svg><b>Kapak fotoğrafı ekle</b><small>3:4 dikey önerilir</small></div></div>
-        <div class="info"><div><h3>Müzik Festivali Afişi</h3><small>Afiş</small></div><span class="go"><svg><use href="#i-arrow"/></svg></span></div>
-      </article>
-      <article class="work" data-c="ambalaj">
-        <div class="photo r-wide" data-file="images/proje-3.jpg" data-label="Kapak fotoğrafı"><img alt="Ambalaj çalışması"><div class="ph"><svg><use href="#i-img"/></svg><b>Kapak fotoğrafı ekle</b><small>16:11 yatay önerilir</small></div></div>
-        <div class="info"><div><h3>Organik Çay Ambalajı</h3><small>Ambalaj</small></div><span class="go"><svg><use href="#i-arrow"/></svg></span></div>
-      </article>
-      <article class="work" data-c="sosyal">
-        <div class="photo r-tall" data-file="images/proje-4.jpg" data-label="Kapak fotoğrafı"><img alt="Sosyal medya çalışması"><div class="ph"><svg><use href="#i-img"/></svg><b>Kapak fotoğrafı ekle</b><small>4:5 dikey önerilir</small></div></div>
-        <div class="info"><div><h3>Sosyal Medya Seti</h3><small>Sosyal Medya</small></div><span class="go"><svg><use href="#i-arrow"/></svg></span></div>
-      </article>
-      <article class="work" data-c="logo">
-        <div class="photo r-wide" data-file="images/proje-5.jpg" data-label="Kapak fotoğrafı"><img alt="Logo çalışması"><div class="ph"><svg><use href="#i-img"/></svg><b>Kapak fotoğrafı ekle</b><small>16:11 yatay önerilir</small></div></div>
-        <div class="info"><div><h3>Mimarlık Ofisi Logosu</h3><small>Logo & Marka</small></div><span class="go"><svg><use href="#i-arrow"/></svg></span></div>
-      </article>
-      <article class="work" data-c="poster">
-        <div class="photo r-sq" data-file="images/proje-6.jpg" data-label="Kapak fotoğrafı"><img alt="Afiş çalışması"><div class="ph"><svg><use href="#i-img"/></svg><b>Kapak fotoğrafı ekle</b><small>1:1 kare önerilir</small></div></div>
-        <div class="info"><div><h3>Sergi Görsel Dizisi</h3><small>Afiş</small></div><span class="go"><svg><use href="#i-arrow"/></svg></span></div>
-      </article>
-    </div>
+    <div class="works" id="works-grid"></div>
   </div>
 </section>
 
@@ -352,9 +516,9 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
         <h2 class="serif" style="margin-bottom:0">Birlikte güzel bir şey tasarlayalım</h2>
         <p>Markan için yeni bir kimlik ya da özel bir proje mi düşünüyorsun? Mesaj bırak, en kısa sürede döneyim.</p>
         <div class="socials">
-          <a class="btn" href="mailto:merhaba@ornek.com"><svg><use href="#i-mail"/></svg> E-posta</a>
-          <a class="btn" href="#" target="_blank" rel="noopener">Behance</a>
-          <a class="btn" href="#" target="_blank" rel="noopener">Instagram</a>
+          <a class="btn" id="lnk-mail" href="#"><svg><use href="#i-mail"/></svg> E-posta</a>
+          <a class="btn" id="lnk-behance" href="#" target="_blank" rel="noopener">Behance</a>
+          <a class="btn" id="lnk-insta" href="#" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
       <form id="form">
@@ -368,28 +532,223 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 </section>
 </main>
 
+<!-- ============ PROJE SAYFASI ============ -->
+<main id="project-view" hidden></main>
+
 <footer><div class="container">© <span id="year"></span> Ad Soyad · Grafik Tasarımcı</div></footer>
 
 <div id="lb"><img alt=""></div>
-<input type="file" id="picker" accept="image/*" hidden>
 <button class="icon-btn" id="top" aria-label="Yukarı çık"><svg><use href="#i-up"/></svg></button>
 <div id="toast"></div>
 
 <script>
 const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const icon = n => `<svg><use href="#i-${n}"/></svg>`;
 
-/* tema */
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* ---------- tema ---------- */
 const root = document.documentElement, themeBtn = $('#theme');
-let saved = null; try { saved = localStorage.getItem('theme'); } catch(e){}
-function setTheme(t){ root.dataset.theme = t; themeBtn.innerHTML = '<svg><use href="#' + (t === 'dark' ? 'i-sun' : 'i-moon') + '"/></svg>'; try{localStorage.setItem('theme',t)}catch(e){} }
-setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+let savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch(e){}
+function setTheme(t){ root.dataset.theme = t; themeBtn.innerHTML = icon(t === 'dark' ? 'sun' : 'moon'); try{localStorage.setItem('theme',t)}catch(e){} }
+setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
 themeBtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 
-/* mobil menü */
+/* ---------- mobil menü ---------- */
 $('#burger').onclick = () => $('#links').classList.toggle('open');
 $$('#links a').forEach(a => a.addEventListener('click', () => $('#links').classList.remove('open')));
 
-/* yazma efekti */
+/* ---------- fotoğraf kutusu (sadece görüntüleme) ---------- */
+function photo(src, cls, label){
+  const d = document.createElement('div');
+  d.className = 'photo ' + (cls || '');
+  d.innerHTML = `<img alt="${esc(label)}"><div class="ph">${icon('img')}<b>${esc(label || 'Görsel')}</b><small>${esc(src || 'Yol belirtilmemiş')}</small></div>`;
+  const img = $('img', d);
+  img.onload = () => d.classList.add('has');
+  img.onerror = () => d.classList.remove('has');
+  if (src) img.src = src;
+  d.addEventListener('click', e => {
+    if (!d.classList.contains('has') || d.dataset.nolb) return;
+    e.preventDefault(); e.stopPropagation();
+    $('#lb img').src = img.src; $('#lb').classList.add('open');
+  });
+  return d;
+}
+$('#lb').onclick = () => $('#lb').classList.remove('open');
+addEventListener('keydown', e => { if(e.key === 'Escape') $('#lb').classList.remove('open'); });
+
+/* ---------- ayarları uygula ---------- */
+$('#profile-slot').appendChild(photo(SITE.profile, 'portrait', 'Profil fotoğrafı'));
+$('#lnk-mail').href = 'mailto:' + SITE.email;
+$('#lnk-behance').href = SITE.social.behance;
+$('#lnk-insta').href = SITE.social.instagram;
+
+/* ---------- beğeni ---------- */
+function getLikes(){ try { return JSON.parse(localStorage.getItem('likes') || '[]'); } catch(e){ return []; } }
+function setLikes(a){ try { localStorage.setItem('likes', JSON.stringify(a)); } catch(e){} }
+const isLiked = id => getLikes().includes(id);
+const likeCount = p => (p.likes || 0) + (isLiked(p.id) ? 1 : 0);
+function toggleLike(id){
+  const a = getLikes(), i = a.indexOf(id);
+  i > -1 ? a.splice(i, 1) : a.push(id);
+  setLikes(a);
+}
+
+/* ---------- proje kartları ---------- */
+function card(p){
+  const a = document.createElement('a');
+  a.className = 'work'; a.href = '#/proje/' + p.id; a.dataset.c = p.category;
+  const ph = photo(p.cover, p.ratio || 'r-sq', 'Kapak fotoğrafı');
+  ph.dataset.nolb = '1';
+  a.appendChild(ph);
+  a.insertAdjacentHTML('beforeend', `<span class="view">${icon('eye')} Projeyi incele</span>
+    <div class="info"><div><h3>${esc(p.title)}</h3><small>${esc(p.categoryName)}</small></div>
+    <span class="likes ${isLiked(p.id) ? 'on' : ''}">${icon('heart')} ${likeCount(p)}</span></div>`);
+  return a;
+}
+function renderGrid(){
+  const g = $('#works-grid'); g.innerHTML = '';
+  SITE.projects.forEach(p => g.appendChild(card(p)));
+  const f = $('.filter.active');
+  if (f) applyFilter(f.dataset.f);
+}
+function applyFilter(f){
+  $$('.work', $('#works-grid')).forEach(el => el.classList.toggle('hide', f !== 'all' && el.dataset.c !== f));
+}
+$$('.filter').forEach(btn => btn.addEventListener('click', () => {
+  $$('.filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilter(btn.dataset.f);
+}));
+renderGrid();
+
+/* ---------- proje sayfası ---------- */
+function renderProject(p){
+  const idx = SITE.projects.indexOf(p), n = SITE.projects.length;
+  const prev = SITE.projects[(idx - 1 + n) % n], next = SITE.projects[(idx + 1) % n];
+  const view = $('#project-view');
+  view.innerHTML = `
+  <div class="container pv">
+    <div class="pv-top">
+      <a class="btn sm" href="#works">${icon('left')} Tüm çalışmalar</a>
+      <div class="pv-actions">
+        <button class="btn sm" id="pv-share">${icon('link')} Bağlantıyı kopyala</button>
+        <button class="btn sm like-top ${isLiked(p.id) ? 'on' : ''}" style="${isLiked(p.id) ? 'color:var(--accent);border-color:var(--accent)' : ''}">${icon('heart')} <span class="lc">${likeCount(p)}</span></button>
+      </div>
+    </div>
+
+    <div class="pv-head">
+      <span class="cat">${esc(p.categoryName)}</span>
+      <h1 class="serif">${esc(p.title)}</h1>
+      <p>${esc(p.summary)}</p>
+    </div>
+
+    <div class="meta">
+      <div><small>Yıl</small><b>${esc(p.year)}</b></div>
+      <div><small>Müşteri</small><b>${esc(p.client)}</b></div>
+      <div><small>Rol</small><b>${esc(p.role)}</b></div>
+      <div><small>Araçlar</small><b>${esc((p.tools || []).join(', '))}</b></div>
+    </div>
+
+    <div class="pv-canvas" id="canvas"></div>
+
+    <div class="pv-end">
+      <button class="like-big ${isLiked(p.id) ? 'on' : ''}">${icon('heart')} <span class="lt">${isLiked(p.id) ? 'Beğendin' : 'Projeyi beğen'}</span> · <span class="lc">${likeCount(p)}</span></button>
+      <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    </div>
+
+    <div class="creator">
+      <div class="who"><div class="avatar-s" id="av">AS</div><div><b>Ad Soyad</b><br><small style="color:var(--muted)">Grafik Tasarımcı</small></div></div>
+      <a class="btn primary sm" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(p.title + ' hakkında')}">${icon('mail')} Benimle çalış</a>
+    </div>
+
+    <div class="pv-nav">
+      <a class="btn sm" href="#/proje/${esc(prev.id)}">${icon('left')} ${esc(prev.title)}</a>
+      <a class="btn sm" href="#/proje/${esc(next.id)}">${esc(next.title)} ${icon('right')}</a>
+    </div>
+
+    <div class="more"><h2 class="serif">Diğer projeler</h2><div class="more-grid" id="more"></div></div>
+  </div>`;
+
+  /* içerik blokları */
+  const canvas = $('#canvas', view);
+  (p.blocks || []).forEach(b => {
+    if (b.type === 'text'){
+      const d = document.createElement('div'); d.className = 'pv-text';
+      d.innerHTML = `${b.title ? `<h3 class="serif">${esc(b.title)}</h3>` : ''}<p>${esc(b.text)}</p>`;
+      canvas.appendChild(d);
+    } else if (b.type === 'grid'){
+      const g = document.createElement('div'); g.className = 'pv-grid';
+      (b.images || []).forEach(src => g.appendChild(photo(src, b.ratio || 'r-sq', 'Proje görseli')));
+      canvas.appendChild(g);
+    } else if (b.type === 'image'){
+      const f = document.createElement('figure');
+      f.appendChild(photo(b.src, b.ratio || 'r-wide', 'Proje görseli'));
+      if (b.caption) f.insertAdjacentHTML('beforeend', `<figcaption>${esc(b.caption)}</figcaption>`);
+      canvas.appendChild(f);
+    }
+  });
+  if (p.colors && p.colors.length){
+    const c = document.createElement('div'); c.className = 'pv-colors';
+    c.innerHTML = p.colors.map(h => `<span style="background:${esc(h)}" data-hex="${esc(h)}">${esc(h)}</span>`).join('');
+    $$('span', c).forEach(s => s.onclick = () => { try{navigator.clipboard.writeText(s.dataset.hex)}catch(e){} toast(s.dataset.hex + ' kopyalandı'); });
+    canvas.appendChild(c);
+  }
+
+  /* profil küçük avatar */
+  const av = $('#av', view);
+  const aimg = new Image();
+  aimg.onload = () => { av.textContent = ''; aimg.alt = ''; av.appendChild(aimg); };
+  aimg.src = SITE.profile;
+
+  /* diğer projeler */
+  const more = $('#more', view);
+  SITE.projects.filter(x => x !== p).slice(0, 3).forEach(x => more.appendChild(card(x)));
+
+  /* etkileşim */
+  $('#pv-share', view).onclick = () => { try{navigator.clipboard.writeText(location.href)}catch(e){} toast('Proje bağlantısı kopyalandı'); };
+  const refresh = () => {
+    const on = isLiked(p.id);
+    $$('.lc', view).forEach(el => el.textContent = likeCount(p));
+    $('.like-big', view).classList.toggle('on', on);
+    $('.lt', view).textContent = on ? 'Beğendin' : 'Projeyi beğen';
+    const t = $('.like-top', view);
+    t.classList.toggle('on', on);
+    t.style.cssText = on ? 'color:var(--accent);border-color:var(--accent)' : '';
+  };
+  $('.like-big', view).onclick = () => { toggleLike(p.id); refresh(); renderGrid(); };
+  $('.like-top', view).onclick = () => { toggleLike(p.id); refresh(); renderGrid(); };
+
+  document.title = p.title + ' — Ad Soyad';
+}
+
+/* ---------- yönlendirme ---------- */
+const homeView = $('#home-view'), projView = $('#project-view');
+function route(){
+  const m = location.hash.match(/^#\/proje\/(.+)$/);
+  const p = m && SITE.projects.find(x => x.id === decodeURIComponent(m[1]));
+  if (p){
+    renderProject(p);
+    homeView.hidden = true; projView.hidden = false;
+    $('#links').classList.remove('open');
+    scrollTo({top:0, behavior:'instant'});
+    return;
+  }
+  const wasProject = !projView.hidden;
+  projView.hidden = true; homeView.hidden = false;
+  document.title = 'Ad Soyad — Grafik Tasarımcı';
+  if (wasProject) renderGrid();
+  const h = location.hash;
+  let target = null;
+  if (h.length > 1 && !h.startsWith('#/')) { try { target = $(h); } catch(e){} }
+  if (target) setTimeout(() => target.scrollIntoView(), 30);
+  else if (wasProject) scrollTo({top:0, behavior:'instant'});
+}
+addEventListener('hashchange', route);
+route();
+
+/* ---------- yazma efekti ---------- */
 const words = ['Grafik Tasarımcı', 'Marka Kimliği', 'Tipografi Tutkunu', 'İllüstratör'];
 let w = 0, c = 0, del = false;
 (function type(){
@@ -401,12 +760,13 @@ let w = 0, c = 0, del = false;
   setTimeout(type, del ? 40 : 85);
 })();
 
-/* scroll */
+/* ---------- scroll ---------- */
 const links = $$('#links a'), sections = links.map(a => $(a.getAttribute('href')));
 addEventListener('scroll', () => {
   const h = document.documentElement;
   $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
   $('#top').classList.toggle('show', h.scrollTop > 600);
+  if (homeView.hidden) return;
   let idx = 0;
   sections.forEach((s, i) => { if(s.getBoundingClientRect().top < 140) idx = i; });
   links.forEach((a, i) => a.classList.toggle('active', i === idx));
@@ -416,7 +776,7 @@ $('#top').onclick = () => scrollTo({top:0, behavior:'smooth'});
 const glow = $('#glow');
 addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, {passive:true});
 
-/* reveal, sayaç, çubuklar */
+/* ---------- reveal, sayaç, çubuklar ---------- */
 function countUp(el){
   const target = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
   (function step(t){
@@ -436,50 +796,18 @@ const io = new IntersectionObserver(entries => {
 }, {threshold:.15});
 $$('.reveal').forEach(el => io.observe(el));
 
-/* filtre */
-$$('.filter').forEach(btn => btn.addEventListener('click', () => {
-  $$('.filter').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  $$('.work').forEach(el => el.classList.toggle('hide', btn.dataset.f !== 'all' && el.dataset.c !== btn.dataset.f));
-}));
-
-/* FOTOĞRAF ALANLARI
-   1) data-file yolundaki dosya varsa otomatik yüklenir.
-   2) Yoksa boş alana tıklayıp bilgisayardan seçerek önizleme yapabilirsin. */
-const picker = $('#picker');
-let activeSlot = null;
-$$('.photo').forEach(slot => {
-  const img = $('img', slot), file = slot.dataset.file;
-  img.onload = () => slot.classList.add('has');
-  img.onerror = () => slot.classList.remove('has');
-  if(file) img.src = file;
-  slot.addEventListener('click', () => {
-    if(slot.classList.contains('has')){
-      $('#lb img').src = img.src; $('#lb').classList.add('open');
-    } else { activeSlot = slot; picker.click(); }
-  });
-});
-picker.addEventListener('change', () => {
-  const f = picker.files[0];
-  if(f && activeSlot){ $('img', activeSlot).src = URL.createObjectURL(f); toast('Önizleme eklendi. Kalıcı olması için dosyayı images klasörüne koy.'); }
-  picker.value = '';
-});
-$('#lb').onclick = () => $('#lb').classList.remove('open');
-addEventListener('keydown', e => { if(e.key === 'Escape') $('#lb').classList.remove('open'); });
-
-/* renk kopyala */
+/* ---------- renk kopyala ---------- */
 $$('.swatch').forEach(s => s.addEventListener('click', () => {
   try { navigator.clipboard.writeText(s.dataset.hex); } catch(e){}
   toast(s.dataset.hex + ' kopyalandı');
 }));
 
-/* form */
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3000); }
+/* ---------- form ---------- */
 $('#form').addEventListener('submit', e => {
   e.preventDefault();
   const subject = encodeURIComponent('Portfolyo mesajı — ' + $('#name').value);
   const body = encodeURIComponent($('#msg').value + '\n\n' + $('#name').value + ' (' + $('#email').value + ')');
-  location.href = `mailto:merhaba@ornek.com?subject=${subject}&body=${body}`;
+  location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
   toast('Teşekkürler! E-posta uygulaman açılıyor');
   e.target.reset();
 });
