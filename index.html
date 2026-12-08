@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ans — Grafik Tasarımcı</title>
-<meta name="description" content="Ad Soyad grafik tasarım portfolyosu">
+<meta name="description" content="ans - graphic design portfolio">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Caveat:wght@600&display=swap" rel="stylesheet">
 
@@ -20,15 +20,15 @@
 <script>
 const SITE = {
 
-  email: "merhaba@ornek.com",
+  email: "ahmetnecdetz@gmail.com",
 
   // Profil fotoğrafın (ana sayfa)
   profile: "images/profil.jpg",
 
   // Sosyal medya linkleri
   social: {
-    behance:   "https://www.behance.net/kullaniciadin",
-    instagram: "https://www.instagram.com/kullaniciadin"
+    behance:   "https://www.behance.net/ahmetnecdett",
+    instagram: "https://www.instagram.com/ahmetnecdett"
   },
 
   // Arka plandaki ince grid: kapatmak için false yap
@@ -39,7 +39,7 @@ const SITE = {
     greeting: "merhaba!",
     title:    "Portfolyo",
     lead:     "Markalar için sade, güçlü ve akılda kalan görsel kimlikler tasarlıyorum: logo, afiş, ambalaj ve dijital çalışmalar.",
-    meta:     "Ad Soyad · Grafik Tasarımcı · İstanbul"
+    meta:     "ans · Grafik Tasarımcı · Tekirdağ"
   },
 
   // Ana sayfadaki çizim alanı (fare ile boyama)
@@ -168,237 +168,7 @@ const SITE = {
 };
 </script>
 
-<style>
-:root{
-  --bg:#faf9f7; --surface:#ffffff; --text:#18181b; --muted:#71717a; --border:#e7e5e4;
-  --accent:#e4572e; --accent2:#f59e0b; --glow:rgba(228,87,46,.13); --radius:18px;
-  --shadow:0 14px 34px -14px rgba(24,24,27,.18);
-  --grid-line:rgba(24,24,27,.065); --grid-major:rgba(24,24,27,.11);
-  --grid-img:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
-  --grid-size:200px 200px,200px 200px,40px 40px,40px 40px;
-}
-[data-theme="dark"]{
-  --bg:#0c0b0a; --surface:#161513; --text:#f5f4f2; --muted:#a1a1aa; --border:#272522;
-  --accent:#ff7a4d; --accent2:#fbbf24; --glow:rgba(255,122,77,.14);
-  --shadow:0 14px 34px -14px rgba(0,0,0,.7);
-  --grid-line:rgba(255,255,255,.06); --grid-major:rgba(255,255,255,.1);
-}
-[data-grid="off"]{--grid-img:none}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:'Inter',system-ui,sans-serif;background-color:var(--bg);background-image:var(--grid-img);background-size:var(--grid-size);background-attachment:fixed;color:var(--text);line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit}
-svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-[hidden]{display:none!important}
-.container{width:min(1120px,100% - 40px);margin-inline:auto}
-section{padding:96px 0}
-.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.02em}
-.grad{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:200}
-#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--glow),transparent 65%);transform:translate(-50%,-50%);z-index:0}
-main,header,footer{position:relative;z-index:1}
-
-header{position:sticky;top:0;z-index:100;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--border)}
-nav{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-size:1.25rem}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:6px;align-items:center}
-.links a{padding:8px 14px;border-radius:999px;font-size:.92rem;color:var(--muted);transition:.2s}
-.links a:hover,.links a.active{color:var(--text);background:var(--surface);box-shadow:0 0 0 1px var(--border)}
-.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:1.1rem;transition:.2s}
-.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-.burger{display:none}
-
-/* hero */
-/* hero: boyanabilir alan.
-   ÖNEMLİ: .hero ve atalarında z-index / transform / opacity kullanma; yazının "difference"
-   karışımı boyayla aynı katmanda olmalı. */
-.hero{position:relative;overflow:hidden;background-color:var(--bg);background-image:var(--grid-img);background-size:var(--grid-size);background-attachment:fixed;min-height:calc(100svh - 64px);display:flex;padding:0;border-bottom:1px solid var(--border);cursor:crosshair;-webkit-user-select:none;user-select:none}
-#paint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero-in{position:relative;width:min(1120px,100% - 40px);margin-inline:auto;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:30px 0 clamp(32px,5vw,56px)}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.hand{font-family:'Caveat',cursive;font-weight:600;line-height:1}
-.greeting{display:block;font-size:clamp(2rem,4vw,3rem);transform:rotate(-4deg);transform-origin:left center}
-.paint-hint{display:block;font-size:1.4rem;margin-top:10px;transform:rotate(-2deg);transform-origin:left center;transition:opacity .4s}
-.paint-hint.gone{opacity:0}
-.blend{color:#fff;mix-blend-mode:difference}
-.hero-title{font-size:clamp(52px,21vw,270px);font-weight:800;line-height:.9;letter-spacing:-.06em;margin:0 0 0 -.04em}
-.hero-lead{max-width:560px;font-size:clamp(1.02rem,1.6vw,1.2rem);line-height:1.55;margin-top:22px;font-weight:500}
-.hero-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
-.paint-clear{margin-left:auto}
-.hero-meta{font-size:.92rem;font-weight:500}
-.btn.ink{background:var(--text);color:var(--bg);border-color:var(--text)}
-@media (hover:none){.paint-hint,.paint-clear{display:none}}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--border);background:var(--surface);border-radius:999px;font-size:.85rem;color:var(--muted)}
-.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-h1{font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.04;margin:22px 0 16px}
-.typing{font-size:clamp(1.1rem,2.4vw,1.45rem);font-weight:600;min-height:2em}
-.cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:middle;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.lead{color:var(--muted);max-width:520px;margin:12px 0 30px;font-size:1.05rem}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:.25s;color:var(--text)}
-.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border:none}
-.btn.sm{padding:9px 16px;font-size:.88rem;border-radius:10px}
-
-/* fotoğraf kutuları (sadece görüntüleme) */
-.photo{position:relative;overflow:hidden;background:var(--surface)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transition:transform .6s}
-.photo.has img{display:block}
-.photo.has{cursor:zoom-in}
-.photo .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:.8rem;text-align:center;padding:14px;
-  background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--border) 55%,transparent) 12px 13px);border:1.5px dashed var(--border);border-radius:inherit}
-.photo .ph svg{font-size:1.7rem;color:var(--accent)}
-.photo .ph b{color:var(--text);font-weight:600}
-.photo .ph small{opacity:.85;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;word-break:break-all}
-.photo.has .ph{display:none}
-.portrait{aspect-ratio:4/5;border-radius:28px;box-shadow:var(--shadow);transform:rotate(2deg);transition:.4s}
-.portrait:hover{transform:rotate(0)}
-.r-sq{aspect-ratio:1}.r-tall{aspect-ratio:4/5}.r-wide{aspect-ratio:16/10}.r-poster{aspect-ratio:3/4}
-
-.eyebrow{color:var(--accent);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
-h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 40px;line-height:1.15}
-
-/* about */
-.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
-#about p{color:var(--muted);margin-bottom:16px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 8px;text-align:center}
-.stat b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.03em}
-.stat span{color:var(--muted);font-size:.78rem}
-
-/* services */
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.service{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:.3s}
-.service:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:var(--shadow)}
-.service .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:18px}
-.service h3{font-size:1.1rem;margin-bottom:6px}
-.service p{color:var(--muted);font-size:.92rem}
-
-/* tools */
-.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 40px}
-.skill .row{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:8px}
-.skill .row span{color:var(--muted);font-weight:500}
-.bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
-.palette{display:flex;gap:10px;margin-top:36px;align-items:center;flex-wrap:wrap}
-.palette small{color:var(--muted);margin-right:6px}
-.swatch{width:38px;height:38px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border);cursor:pointer;transition:.2s}
-.swatch:hover{transform:scale(1.18)}
-
-/* works */
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-16px 0 28px}
-.filter{padding:8px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-size:.9rem;transition:.2s}
-.filter.active,.filter:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
-.works{columns:3;column-gap:22px}
-.work{display:block;break-inside:avoid;margin-bottom:22px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);overflow:hidden;transition:.3s;position:relative}
-.work:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.work .photo{cursor:pointer}
-.work .photo.has:hover img{transform:scale(1.05)}
-.work .view{position:absolute;top:12px;right:12px;z-index:2;background:rgba(0,0,0,.65);color:#fff;border-radius:999px;padding:6px 12px;font-size:.78rem;display:flex;align-items:center;gap:6px;opacity:0;transform:translateY(-6px);transition:.25s;backdrop-filter:blur(6px)}
-.work:hover .view{opacity:1;transform:none}
-.work .info{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.work h3{font-size:1rem}
-.work small{color:var(--muted);font-size:.8rem}
-.likes{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem;white-space:nowrap}
-.likes.on{color:var(--accent)}
-.likes.on svg{fill:var(--accent)}
-.work.hide{display:none}
-
-/* timeline */
-.timeline{border-left:2px solid var(--border);margin-left:8px;padding-left:28px}
-.item{position:relative;margin-bottom:34px}
-.item::before{content:"";position:absolute;left:-37px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-.item small{color:var(--accent);font-weight:600}
-.item h3{font-size:1.1rem;margin:2px 0}
-.item p{color:var(--muted);font-size:.95rem}
-
-/* contact */
-.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
-.contact-box p{color:var(--muted);margin:10px 0 24px}
-.socials{display:flex;gap:10px;flex-wrap:wrap}
-form{display:grid;gap:14px}
-input,textarea{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:.95rem;outline:none;transition:.2s}
-input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
-textarea{min-height:120px;resize:vertical}
-footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
-
-/* ====== PROJE SAYFASI (Behance tarzı) ====== */
-#project-view{animation:fade .5s}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.pv{padding:36px 0 90px}
-.pv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px;flex-wrap:wrap}
-.pv-actions{display:flex;gap:8px}
-.pv-head{max-width:820px}
-.pv-head .cat{display:inline-block;color:var(--accent);font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-.pv-head h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 14px}
-.pv-head p{color:var(--muted);font-size:1.08rem}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;margin:30px 0}
-.meta small{display:block;color:var(--muted);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
-.meta b{font-weight:600;font-size:.95rem}
-.pv-canvas{background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:clamp(14px,3vw,34px);display:grid;gap:clamp(14px,3vw,34px)}
-.pv-canvas .photo{border-radius:14px}
-.pv-canvas figure{margin:0}
-.pv-canvas figcaption{color:var(--muted);font-size:.85rem;margin-top:10px;text-align:center}
-.pv-text{max-width:680px;margin:14px auto;text-align:left}
-.pv-text h3{font-size:1.5rem;margin-bottom:8px}
-.pv-text p{color:var(--muted);font-size:1.02rem}
-.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3vw,34px)}
-.pv-colors{display:flex;gap:0;border-radius:14px;overflow:hidden;height:64px}
-.pv-colors span{flex:1;display:grid;place-items:end start;padding:8px 10px;font-size:.72rem;font-family:ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);cursor:pointer;transition:flex .3s}
-.pv-colors span:hover{flex:1.6}
-.pv-end{display:flex;flex-direction:column;align-items:center;gap:16px;margin:50px 0 20px;text-align:center}
-.like-big{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-weight:600;font-size:1rem;color:var(--text);transition:.25s}
-.like-big:hover{transform:translateY(-2px);border-color:var(--accent)}
-.like-big svg{font-size:1.2rem}
-.like-big.on{color:var(--accent);border-color:var(--accent)}
-.like-big.on svg{fill:var(--accent)}
-.tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.tags span{padding:5px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:.82rem}
-.creator{display:flex;align-items:center;gap:16px;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-top:30px;flex-wrap:wrap}
-.creator .who{display:flex;align-items:center;gap:14px}
-.avatar-s{width:52px;height:52px;border-radius:50%;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#fff;font-weight:700}
-.avatar-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pv-nav{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
-.more{margin-top:70px}
-.more h2{font-size:1.6rem;margin-bottom:22px}
-.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.more-grid .work{margin:0}
-
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:400;padding:30px;cursor:zoom-out}
-#lb.open{display:flex}
-#lb img{max-width:100%;max-height:90vh;border-radius:12px}
-#toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,30px);background:var(--text);color:var(--bg);padding:12px 22px;border-radius:12px;opacity:0;transition:.4s;z-index:500;font-size:.92rem;pointer-events:none}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-#top{position:fixed;right:22px;bottom:22px;opacity:0;pointer-events:none;transition:.3s;z-index:150}
-#top.show{opacity:1;pointer-events:auto}
-
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
-.reveal.in{opacity:1;transform:none}
-
-@media(max-width:900px){
-  .hero-grid,.about-grid,.contact-box{grid-template-columns:1fr}
-  .about-grid{gap:36px}
-  .portrait{max-width:300px}
-  #profile-slot{order:-1}
-  .services{grid-template-columns:1fr 1fr}
-  .skills{grid-template-columns:1fr}
-  .works{columns:2}
-  .meta{grid-template-columns:1fr 1fr}
-  .more-grid{grid-template-columns:1fr 1fr}
-  .contact-box{padding:28px}
-  .burger{display:grid}
-  .links{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--border);padding:12px;display:none}
-  .links.open{display:flex}
-}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.services,.more-grid,.pv-grid{grid-template-columns:1fr}.works{columns:1}section{padding:72px 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="progress"></div>
@@ -428,7 +198,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 
 <header>
   <nav class="container">
-    <a href="#home" class="logo serif">ad<span>.</span>soyad</a>
+    <a href="#home" class="logo serif">ahmet<span>.</span>necdet</a>
     <div class="links" id="links">
       <a href="#home" class="active">Ana Sayfa</a>
       <a href="#about">Hakkımda</a>
@@ -585,397 +355,162 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 <!-- ============ PROJE SAYFASI ============ -->
 <main id="project-view" hidden></main>
 
-<footer><div class="container">© <span id="year"></span> Ad Soyad · Grafik Tasarımcı</div></footer>
+<footer><div class="container">© <span id="year"></span> ans · Grafik Tasarımcı</div></footer>
 
 <div id="lb"><img alt=""></div>
 <button class="icon-btn" id="top" aria-label="Yukarı çık"><svg><use href="#i-up"/></svg></button>
 <div id="toast"></div>
 
 <script>
-const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const icon = n => `<svg><use href="#i-${n}"/></svg>`;
+const SITE = {
 
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
+  email: "ahmetnecdetz@gmail.com",
 
-/* ---------- tema ---------- */
-const root = document.documentElement, themeBtn = $('#theme');
-let savedTheme = null; try { savedTheme = localStorage.getItem('theme'); } catch(e){}
-function setTheme(t){ root.dataset.theme = t; themeBtn.innerHTML = icon(t === 'dark' ? 'sun' : 'moon'); try{localStorage.setItem('theme',t)}catch(e){} }
-setTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-themeBtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  // Profil fotoğrafın (ana sayfa)
+  profile: "images/profil.jpg",
 
-/* ---------- mobil menü ---------- */
-$('#burger').onclick = () => $('#links').classList.toggle('open');
-$$('#links a').forEach(a => a.addEventListener('click', () => $('#links').classList.remove('open')));
+  // Sosyal medya linkleri
+  social: {
+    behance:   "https://www.behance.net/ahmetnecdett",
+    instagram: "https://www.instagram.com/ahmetnecdett"
+  },
 
-/* ---------- fotoğraf kutusu (sadece görüntüleme) ---------- */
-function photo(src, cls, label){
-  const d = document.createElement('div');
-  d.className = 'photo ' + (cls || '');
-  d.innerHTML = `<img alt="${esc(label)}"><div class="ph">${icon('img')}<b>${esc(label || 'Görsel')}</b><small>${esc(src || 'Yol belirtilmemiş')}</small></div>`;
-  const img = $('img', d);
-  img.onload = () => d.classList.add('has');
-  img.onerror = () => d.classList.remove('has');
-  if (src) img.src = src;
-  d.addEventListener('click', e => {
-    if (!d.classList.contains('has') || d.dataset.nolb) return;
-    e.preventDefault(); e.stopPropagation();
-    $('#lb img').src = img.src; $('#lb').classList.add('open');
-  });
-  return d;
-}
-$('#lb').onclick = () => $('#lb').classList.remove('open');
-addEventListener('keydown', e => { if(e.key === 'Escape') $('#lb').classList.remove('open'); });
+  // Arka plandaki ince grid: kapatmak için false yap
+  grid: true,
 
-/* ---------- ayarları uygula ---------- */
-$('#profile-slot').appendChild(photo(SITE.profile, 'portrait', 'Profil fotoğrafı'));
-$('#lnk-mail').href = 'mailto:' + SITE.email;
-$('#lnk-behance').href = SITE.social.behance;
-$('#lnk-insta').href = SITE.social.instagram;
-if (SITE.grid === false) root.dataset.grid = 'off';
-const HERO = SITE.hero || {};
-$('#hero-greeting').textContent = HERO.greeting || '';
-$('#hero-title').textContent = HERO.title || 'Portfolyo';
-$('#hero-lead').textContent = HERO.lead || '';
-$('#hero-meta').textContent = HERO.meta || '';
+  // Ana sayfanın en üstü (boyanabilir alan)
+  hero: {
+    greeting: "merhaba!",
+    title:    "Portfolyo",
+    lead:     "Markalar için sade, güçlü ve akılda kalan görsel kimlikler tasarlıyorum: logo, afiş, ambalaj ve dijital çalışmalar.",
+    meta:     "ans · Grafik Tasarımcı · Tekirdağ"
+  },
 
-/* ---------- beğeni ---------- */
-function getLikes(){ try { return JSON.parse(localStorage.getItem('likes') || '[]'); } catch(e){ return []; } }
-function setLikes(a){ try { localStorage.setItem('likes', JSON.stringify(a)); } catch(e){} }
-const isLiked = id => getLikes().includes(id);
-const likeCount = p => (p.likes || 0) + (isLiked(p.id) ? 1 : 0);
-function toggleLike(id){
-  const a = getLikes(), i = a.indexOf(id);
-  i > -1 ? a.splice(i, 1) : a.push(id);
-  setLikes(a);
-}
+  // Ana sayfadaki çizim alanı (fare ile boyama)
+  // colors: fırçanın sırayla geçeceği renkler | size: fırça kalınlığı (hero genişliğinin oranı)
+  paint: {
+    colors: ["#e4572e", "#f59e0b", "#17bebb", "#7b46f8", "#fa51a2"],
+    size: 0.07,
+    hint: "basılı tut ve çiz"
+  },
 
-/* ---------- proje kartları ---------- */
-function card(p){
-  const a = document.createElement('a');
-  a.className = 'work'; a.href = '#/proje/' + p.id; a.dataset.c = p.category;
-  const ph = photo(p.cover, p.ratio || 'r-sq', 'Kapak fotoğrafı');
-  ph.dataset.nolb = '1';
-  a.appendChild(ph);
-  a.insertAdjacentHTML('beforeend', `<span class="view">${icon('eye')} Projeyi incele</span>
-    <div class="info"><div><h3>${esc(p.title)}</h3><small>${esc(p.categoryName)}</small></div>
-    <span class="likes ${isLiked(p.id) ? 'on' : ''}">${icon('heart')} ${likeCount(p)}</span></div>`);
-  return a;
-}
-function renderGrid(){
-  const g = $('#works-grid'); g.innerHTML = '';
-  SITE.projects.forEach(p => g.appendChild(card(p)));
-  const f = $('.filter.active');
-  if (f) applyFilter(f.dataset.f);
-}
-function applyFilter(f){
-  $$('.work', $('#works-grid')).forEach(el => el.classList.toggle('hide', f !== 'all' && el.dataset.c !== f));
-}
-$$('.filter').forEach(btn => btn.addEventListener('click', () => {
-  $$('.filter').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  applyFilter(btn.dataset.f);
-}));
-renderGrid();
+  // category: "logo" | "poster" | "ambalaj" | "sosyal"
+  // ratio (kapak oranı): "r-sq" kare | "r-tall" dikey 4:5 | "r-wide" yatay | "r-poster" dikey 3:4
+  // blocks türleri:
+  //   { type:"text",  title:"Başlık", text:"Paragraf..." }
+  //   { type:"image", src:"images/x.jpg", ratio:"r-wide", caption:"İsteğe bağlı alt yazı" }
+  //   { type:"grid",  images:["images/a.jpg","images/b.jpg"], ratio:"r-sq" }   (yan yana iki görsel)
+  projects: [
 
-/* ---------- proje sayfası ---------- */
-function renderProject(p){
-  const idx = SITE.projects.indexOf(p), n = SITE.projects.length;
-  const prev = SITE.projects[(idx - 1 + n) % n], next = SITE.projects[(idx + 1) % n];
-  const view = $('#project-view');
-  view.innerHTML = `
-  <div class="container pv">
-    <div class="pv-top">
-      <a class="btn sm" href="#works">${icon('left')} Tüm çalışmalar</a>
-      <div class="pv-actions">
-        <button class="btn sm" id="pv-share">${icon('link')} Bağlantıyı kopyala</button>
-        <button class="btn sm like-top ${isLiked(p.id) ? 'on' : ''}" style="${isLiked(p.id) ? 'color:var(--accent);border-color:var(--accent)' : ''}">${icon('heart')} <span class="lc">${likeCount(p)}</span></button>
-      </div>
-    </div>
+    {
+      id: "kafe-kimligi",
+      title: "Moka Kafe Marka Kimliği",
+      category: "logo", categoryName: "Logo & Marka",
+      year: "2025", client: "Moka Kafe", role: "Marka Kimliği, Logo, Menü",
+      tools: ["Illustrator", "Photoshop", "InDesign"],
+      summary: "Mahalle kafesi için sıcak, samimi ve akılda kalıcı bir marka kimliği tasarladım.",
+      cover: "images/kafe/kapak.jpg", ratio: "r-sq", likes: 128,
+      colors: ["#6f4e37", "#e4572e", "#f4f1ea", "#2e4057"],
+      tags: ["Logo", "Marka", "Kafe", "Menü"],
+      blocks: [
+        { type: "text", title: "Brief", text: "Moka Kafe, mahalle kültürünü modern bir dille buluşturmak istiyordu. Hedef; hem genç hem de yetişkin kitleye hitap eden, sıcak ve davetkâr bir kimlik oluşturmaktı." },
+        { type: "image", src: "images/kafe/1.jpg", ratio: "r-wide", caption: "Ana logo ve logo varyasyonları" },
+        { type: "grid", images: ["images/kafe/2.jpg", "images/kafe/3.jpg"], ratio: "r-sq" },
+        { type: "text", title: "Süreç", text: "Kahve çekirdeğinin organik formundan yola çıkarak elle çizilmiş bir amblem oluşturdum. Renk paleti toprak tonları ve canlı bir turuncu vurguyla dengelendi." },
+        { type: "image", src: "images/kafe/4.jpg", ratio: "r-wide", caption: "Menü ve bardak uygulamaları" }
+      ]
+    },
 
-    <div class="pv-head">
-      <span class="cat">${esc(p.categoryName)}</span>
-      <h1 class="serif">${esc(p.title)}</h1>
-      <p>${esc(p.summary)}</p>
-    </div>
+    {
+      id: "festival-afisi",
+      title: "Müzik Festivali Afişi",
+      category: "poster", categoryName: "Afiş",
+      year: "2025", client: "Yaz Festivali", role: "Afiş, Görsel Kampanya",
+      tools: ["Illustrator", "Photoshop"],
+      summary: "Cesur tipografi ve canlı renklerle hazırlanan festival kampanyası.",
+      cover: "images/festival/kapak.jpg", ratio: "r-poster", likes: 204,
+      colors: ["#ff4d6d", "#ffd166", "#06d6a0", "#073b4c"],
+      tags: ["Afiş", "Tipografi", "Festival"],
+      blocks: [
+        { type: "text", title: "Konsept", text: "Müziğin ritmini yansıtan dalgalı formlar ve büyük tipografi ile enerjik bir afiş dizisi oluşturdum." },
+        { type: "image", src: "images/festival/1.jpg", ratio: "r-wide", caption: "Ana afiş" },
+        { type: "grid", images: ["images/festival/2.jpg", "images/festival/3.jpg"], ratio: "r-poster" },
+        { type: "image", src: "images/festival/4.jpg", ratio: "r-wide", caption: "Açık hava uygulamaları" }
+      ]
+    },
 
-    <div class="meta">
-      <div><small>Yıl</small><b>${esc(p.year)}</b></div>
-      <div><small>Müşteri</small><b>${esc(p.client)}</b></div>
-      <div><small>Rol</small><b>${esc(p.role)}</b></div>
-      <div><small>Araçlar</small><b>${esc((p.tools || []).join(', '))}</b></div>
-    </div>
+    {
+      id: "cay-ambalaji",
+      title: "Organik Çay Ambalajı",
+      category: "ambalaj", categoryName: "Ambalaj",
+      year: "2024", client: "Yeşil Yaprak", role: "Ambalaj, İllüstrasyon",
+      tools: ["Illustrator", "Photoshop"],
+      summary: "Doğal ürünleri anlatan el çizimi illüstrasyonlarla zenginleştirilmiş ambalaj serisi.",
+      cover: "images/cay/kapak.jpg", ratio: "r-wide", likes: 96,
+      colors: ["#588157", "#a3b18a", "#dad7cd", "#344e41"],
+      tags: ["Ambalaj", "İllüstrasyon", "Organik"],
+      blocks: [
+        { type: "text", title: "Yaklaşım", text: "Her çay çeşidi için ayrı bir bitki illüstrasyonu çizdim. Seri bütünlüğü ortak bir kompozisyon ve renk sistemiyle sağlandı." },
+        { type: "image", src: "images/cay/1.jpg", ratio: "r-wide", caption: "Ambalaj ailesi" },
+        { type: "grid", images: ["images/cay/2.jpg", "images/cay/3.jpg"], ratio: "r-sq" },
+        { type: "image", src: "images/cay/4.jpg", ratio: "r-wide", caption: "Açık kutu detayı" }
+      ]
+    },
 
-    <div class="pv-canvas" id="canvas"></div>
+    {
+      id: "sosyal-medya-seti",
+      title: "Sosyal Medya Seti",
+      category: "sosyal", categoryName: "Sosyal Medya",
+      year: "2025", client: "Fit Studio", role: "Sosyal Medya Tasarımı",
+      tools: ["Photoshop", "Figma"],
+      summary: "Tutarlı ve güçlü bir görünüm için hazırlanan post ve hikâye şablonları.",
+      cover: "images/sosyal/kapak.jpg", ratio: "r-tall", likes: 77,
+      colors: ["#7209b7", "#f72585", "#4cc9f0", "#f8f9fa"],
+      tags: ["Sosyal Medya", "Şablon", "Kampanya"],
+      blocks: [
+        { type: "text", title: "Hedef", text: "Marka hesabının akışını tek bakışta tanınır kılan, düzenli ve enerjik bir görsel dil oluşturmak." },
+        { type: "grid", images: ["images/sosyal/1.jpg", "images/sosyal/2.jpg"], ratio: "r-tall" },
+        { type: "image", src: "images/sosyal/3.jpg", ratio: "r-wide", caption: "Hikâye ve post şablonları" }
+      ]
+    },
 
-    <div class="pv-end">
-      <button class="like-big ${isLiked(p.id) ? 'on' : ''}">${icon('heart')} <span class="lt">${isLiked(p.id) ? 'Beğendin' : 'Projeyi beğen'}</span> · <span class="lc">${likeCount(p)}</span></button>
-      <div class="tags">${(p.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
-    </div>
+    {
+      id: "mimarlik-logosu",
+      title: "Mimarlık Ofisi Logosu",
+      category: "logo", categoryName: "Logo & Marka",
+      year: "2024", client: "Çizgi Mimarlık", role: "Logo, Kurumsal Kimlik",
+      tools: ["Illustrator"],
+      summary: "Geometrik çizgilerden doğan sade ve güçlü bir kurumsal logo.",
+      cover: "images/mimarlik/kapak.jpg", ratio: "r-wide", likes: 63,
+      colors: ["#222222", "#d4a373", "#f1f1f1"],
+      tags: ["Logo", "Kurumsal", "Geometrik"],
+      blocks: [
+        { type: "text", title: "Fikir", text: "Bir mimari planın çizgilerini anımsatan minimal bir sembol tasarladım. Logo, her ölçekte net okunacak şekilde optimize edildi." },
+        { type: "image", src: "images/mimarlik/1.jpg", ratio: "r-wide", caption: "Logo ve yapı sistemi" },
+        { type: "grid", images: ["images/mimarlik/2.jpg", "images/mimarlik/3.jpg"], ratio: "r-sq" }
+      ]
+    },
 
-    <div class="creator">
-      <div class="who"><div class="avatar-s" id="av">AS</div><div><b>Ad Soyad</b><br><small style="color:var(--muted)">Grafik Tasarımcı</small></div></div>
-      <a class="btn primary sm" href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(p.title + ' hakkında')}">${icon('mail')} Benimle çalış</a>
-    </div>
-
-    <div class="pv-nav">
-      <a class="btn sm" href="#/proje/${esc(prev.id)}">${icon('left')} ${esc(prev.title)}</a>
-      <a class="btn sm" href="#/proje/${esc(next.id)}">${esc(next.title)} ${icon('right')}</a>
-    </div>
-
-    <div class="more"><h2 class="serif">Diğer projeler</h2><div class="more-grid" id="more"></div></div>
-  </div>`;
-
-  /* içerik blokları */
-  const canvas = $('#canvas', view);
-  (p.blocks || []).forEach(b => {
-    if (b.type === 'text'){
-      const d = document.createElement('div'); d.className = 'pv-text';
-      d.innerHTML = `${b.title ? `<h3 class="serif">${esc(b.title)}</h3>` : ''}<p>${esc(b.text)}</p>`;
-      canvas.appendChild(d);
-    } else if (b.type === 'grid'){
-      const g = document.createElement('div'); g.className = 'pv-grid';
-      (b.images || []).forEach(src => g.appendChild(photo(src, b.ratio || 'r-sq', 'Proje görseli')));
-      canvas.appendChild(g);
-    } else if (b.type === 'image'){
-      const f = document.createElement('figure');
-      f.appendChild(photo(b.src, b.ratio || 'r-wide', 'Proje görseli'));
-      if (b.caption) f.insertAdjacentHTML('beforeend', `<figcaption>${esc(b.caption)}</figcaption>`);
-      canvas.appendChild(f);
+    {
+      id: "sergi-dizisi",
+      title: "Sergi Görsel Dizisi",
+      category: "poster", categoryName: "Afiş",
+      year: "2024", client: "Modern Sanat Galerisi", role: "Afiş Serisi",
+      tools: ["Illustrator", "InDesign"],
+      summary: "Sade kompozisyonlar ve güçlü tipografiyle hazırlanan sergi afiş serisi.",
+      cover: "images/sergi/kapak.jpg", ratio: "r-sq", likes: 85,
+      colors: ["#0b090a", "#e5383b", "#f5f3f4"],
+      tags: ["Afiş", "Sergi", "Tipografi"],
+      blocks: [
+        { type: "text", title: "Seri", text: "Her sergi için aynı grid sistemini kullanıp farklı bir renk ve form vurgusu ekledim; böylece seri bütünlüklü ama çeşitli kaldı." },
+        { type: "image", src: "images/sergi/1.jpg", ratio: "r-wide" },
+        { type: "grid", images: ["images/sergi/2.jpg", "images/sergi/3.jpg"], ratio: "r-poster" }
+      ]
     }
-  });
-  if (p.colors && p.colors.length){
-    const c = document.createElement('div'); c.className = 'pv-colors';
-    c.innerHTML = p.colors.map(h => `<span style="background:${esc(h)}" data-hex="${esc(h)}">${esc(h)}</span>`).join('');
-    $$('span', c).forEach(s => s.onclick = () => { try{navigator.clipboard.writeText(s.dataset.hex)}catch(e){} toast(s.dataset.hex + ' kopyalandı'); });
-    canvas.appendChild(c);
-  }
 
-  /* profil küçük avatar */
-  const av = $('#av', view);
-  const aimg = new Image();
-  aimg.onload = () => { av.textContent = ''; aimg.alt = ''; av.appendChild(aimg); };
-  aimg.src = SITE.profile;
-
-  /* diğer projeler */
-  const more = $('#more', view);
-  SITE.projects.filter(x => x !== p).slice(0, 3).forEach(x => more.appendChild(card(x)));
-
-  /* etkileşim */
-  $('#pv-share', view).onclick = () => { try{navigator.clipboard.writeText(location.href)}catch(e){} toast('Proje bağlantısı kopyalandı'); };
-  const refresh = () => {
-    const on = isLiked(p.id);
-    $$('.lc', view).forEach(el => el.textContent = likeCount(p));
-    $('.like-big', view).classList.toggle('on', on);
-    $('.lt', view).textContent = on ? 'Beğendin' : 'Projeyi beğen';
-    const t = $('.like-top', view);
-    t.classList.toggle('on', on);
-    t.style.cssText = on ? 'color:var(--accent);border-color:var(--accent)' : '';
-  };
-  $('.like-big', view).onclick = () => { toggleLike(p.id); refresh(); renderGrid(); };
-  $('.like-top', view).onclick = () => { toggleLike(p.id); refresh(); renderGrid(); };
-
-  document.title = p.title + ' — Ad Soyad';
-}
-
-/* ---------- yönlendirme ---------- */
-const homeView = $('#home-view'), projView = $('#project-view');
-function route(){
-  const m = location.hash.match(/^#\/proje\/(.+)$/);
-  const p = m && SITE.projects.find(x => x.id === decodeURIComponent(m[1]));
-  if (p){
-    renderProject(p);
-    homeView.hidden = true; projView.hidden = false;
-    $('#links').classList.remove('open');
-    scrollTo({top:0, behavior:'instant'});
-    return;
-  }
-  const wasProject = !projView.hidden;
-  projView.hidden = true; homeView.hidden = false;
-  document.title = 'Ad Soyad — Grafik Tasarımcı';
-  if (wasProject) renderGrid();
-  const h = location.hash;
-  let target = null;
-  if (h.length > 1 && !h.startsWith('#/')) { try { target = $(h); } catch(e){} }
-  if (target) setTimeout(() => target.scrollIntoView(), 30);
-  else if (wasProject) scrollTo({top:0, behavior:'instant'});
-}
-addEventListener('hashchange', route);
-route();
-
-/* ---------- çizim alanı (hero) ----------
-   Masaüstü: fare hero üzerinde gezerken boyar, renk her 260px'de bir sıradakine geçer.
-   Dokunmatik: kaydırmayı bozmamak için fırça kendi kendine gezer, ~5 sn sonra solar. */
-(function(){
-  const hero = $('#home'), cv = $('#paint'), ctx = cv.getContext('2d');
-  const clearBtn = $('#paint-clear'), hint = $('#paint-hint');
-  const cfg = SITE.paint || {};
-  const colors = (cfg.colors && cfg.colors.length) ? cfg.colors : ['#e4572e','#f59e0b','#17bebb','#2e4057','#a609f0'];
-  const ratio = cfg.size || 0.05;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const touch = matchMedia('(hover: none)').matches;
-  const STEP = 260;
-  let W = 0, H = 0, dpr = 1;
-  hint.textContent = cfg.hint || '';
-
-  const brush = () => Math.max(46, Math.min(120, W * ratio));
-  const style = () => { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; };
-
-  function size(){
-    const r = hero.getBoundingClientRect();
-    if (!r.width || !r.height) return;
-    const nd = Math.min(devicePixelRatio || 1, 2);
-    if (r.width === W && r.height === H && nd === dpr) return;
-    let snap = null;
-    if (W && cv.width){
-      snap = document.createElement('canvas'); snap.width = cv.width; snap.height = cv.height;
-      snap.getContext('2d').drawImage(cv, 0, 0);
-    }
-    W = r.width; H = r.height; dpr = nd;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    if (snap){ ctx.setTransform(1,0,0,1,0,0); ctx.drawImage(snap, 0, 0); }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    style();
-  }
-  new ResizeObserver(size).observe(hero);
-  size();
-
-  /* --- masaüstü: basılı tutarak boyama (bas = başlat, bırak = durdur) --- */
-  if (!touch){
-    let last = null, dist = 0, drawing = false;
-    const pos = e => { const r = hero.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
-    const color = () => colors[Math.floor(dist / STEP) % colors.length];
-    const painted = () => { clearBtn.hidden = false; hint.classList.add('gone'); };
-    const stop = () => { drawing = false; last = null; };
-
-    hero.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('a,button')) return;
-      drawing = true; last = pos(e);
-      ctx.fillStyle = color();
-      ctx.beginPath(); ctx.arc(last.x, last.y, brush() / 2, 0, Math.PI * 2); ctx.fill();
-      painted();
-    });
-    hero.addEventListener('pointermove', e => {
-      if (!drawing) return;
-      if (!(e.buttons & 1)) return stop();          // düğme hero dışında bırakıldıysa dur
-      const c = pos(e);
-      if (!last){ last = c; return; }
-      const d = Math.hypot(c.x - last.x, c.y - last.y);
-      if (d < 2) return;
-      dist += d;
-      ctx.strokeStyle = color(); ctx.lineWidth = brush();
-      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(c.x, c.y); ctx.stroke();
-      last = c;
-    });
-    hero.addEventListener('pointerleave', () => { last = null; });
-    addEventListener('pointerup', stop);
-    addEventListener('pointercancel', stop);
-    clearBtn.addEventListener('click', () => {
-      ctx.clearRect(0, 0, W, H);
-      stop(); dist = 0;
-      clearBtn.hidden = true; hint.classList.remove('gone');
-    });
-    return;
-  }
-
-  /* --- dokunmatik: kendi kendine gezen fırça --- */
-  if (reduce) return;
-  const pts = [];
-  let ang = Math.random() * Math.PI * 2, x = 0, y = 0, travelled = 0, target = null, tTimer = 0, raf = 0, ready = false;
-  hero.addEventListener('pointerdown', e => {
-    const r = hero.getBoundingClientRect();
-    target = {x: e.clientX - r.left, y: e.clientY - r.top};
-    clearTimeout(tTimer); tTimer = setTimeout(() => target = null, 1600);
-  }, {passive:true});
-
-  function turnToward(tx, ty, k){
-    let diff = Math.atan2(ty - y, tx - x) - ang;
-    while (diff > Math.PI) diff -= Math.PI * 2;
-    while (diff < -Math.PI) diff += Math.PI * 2;
-    ang += diff * k;
-  }
-  function frame(ts){
-    raf = requestAnimationFrame(frame);
-    if (!W) return;
-    if (!ready){ x = W * .3; y = H * .5; ready = true; }
-    ang += Math.sin(ts / 650) * .045;
-    if (target) turnToward(target.x, target.y, .06);
-    const m = 40;
-    if (x < m || x > W - m || y < m || y > H - m) turnToward(W / 2, H / 2, .08);
-    const v = 2.6;
-    x += Math.cos(ang) * v; y += Math.sin(ang) * v; travelled += v;
-    pts.push({x, y, t: ts, c: travelled});
-    while (pts.length && ts - pts[0].t > 5000) pts.shift();
-    ctx.clearRect(0, 0, W, H);
-    const base = brush();
-    for (let i = 1; i < pts.length; i++){
-      const a = pts[i - 1], b = pts[i], age = (ts - b.t) / 5000;
-      const grow = Math.min(1, (i / pts.length) * 4 + .15);
-      ctx.strokeStyle = colors[Math.floor(b.c / STEP) % colors.length];
-      ctx.lineWidth = Math.max(1, base * (1 - age) * grow);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    }
-  }
-  new IntersectionObserver(es => {
-    if (es[0].isIntersecting && !document.hidden){ if (!raf) raf = requestAnimationFrame(frame); }
-    else { cancelAnimationFrame(raf); raf = 0; }
-  }).observe(hero);
-})();
-
-/* ---------- scroll ---------- */
-const links = $$('#links a'), sections = links.map(a => $(a.getAttribute('href')));
-addEventListener('scroll', () => {
-  const h = document.documentElement;
-  $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
-  $('#top').classList.toggle('show', h.scrollTop > 600);
-  if (homeView.hidden) return;
-  let idx = 0;
-  sections.forEach((s, i) => { if(s.getBoundingClientRect().top < 140) idx = i; });
-  links.forEach((a, i) => a.classList.toggle('active', i === idx));
-}, {passive:true});
-$('#top').onclick = () => scrollTo({top:0, behavior:'smooth'});
-
-const glow = $('#glow');
-addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, {passive:true});
-
-/* ---------- reveal, sayaç, çubuklar ---------- */
-function countUp(el){
-  const target = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
-  (function step(t){
-    const p = Math.min((t - t0) / dur, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
-    if(p < 1) requestAnimationFrame(step);
-  })(t0);
-}
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(!e.isIntersecting) return;
-    e.target.classList.add('in');
-    $$('[data-count]', e.target).forEach(countUp);
-    $$('[data-w]', e.target).forEach(b => b.style.width = b.dataset.w + '%');
-    io.unobserve(e.target);
-  });
-}, {threshold:.15});
-$$('.reveal').forEach(el => io.observe(el));
-
-/* ---------- renk kopyala ---------- */
-$$('.swatch').forEach(s => s.addEventListener('click', () => {
-  try { navigator.clipboard.writeText(s.dataset.hex); } catch(e){}
-  toast(s.dataset.hex + ' kopyalandı');
-}));
-
-/* ---------- form ---------- */
-$('#form').addEventListener('submit', e => {
-  e.preventDefault();
-  const subject = encodeURIComponent('Portfolyo mesajı — ' + $('#name').value);
-  const body = encodeURIComponent($('#msg').value + '\n\n' + $('#name').value + ' (' + $('#email').value + ')');
-  location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
-  toast('Teşekkürler! E-posta uygulaman açılıyor');
-  e.target.reset();
-});
-
-$('#year').textContent = new Date().getFullYear();
+  ]
+};
 </script>
+<script src="script.js"></script>
 </body>
 </html>
