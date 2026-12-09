@@ -1,6 +1,6 @@
 const SITE = {
   "email": "ahmetnecdetz@gmail.com",
-  "profile": "images/profil.jpeg",
+  "profile": "images/profil.jpg",
   "social": {
     "behance": "https://www.behance.net/ahmetnecdett",
     "instagram": "https://www.instagram.com/ahmetnecdett"
@@ -24,131 +24,6 @@ const SITE = {
     "hint": "basılı tut ve çiz"
   },
   "projects": [
-    {
-      "id": "proje-6",
-      "title": "Yeni Proje 6",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "",
-      "role": "",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "",
-      "cover": "images/proje-6/kapak.jpg",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": [
-        {
-          "type": "image",
-          "src": "images/proje-6/gorsel.jpg",
-          "ratio": "r-wide",
-          "caption": ""
-        },
-        {
-          "type": "grid",
-          "images": [
-            "images/proje-6/1.jpg",
-            "images/proje-6/2.jpg"
-          ],
-          "ratio": "r-sq"
-        }
-      ]
-    },
-    {
-      "id": "proje-5",
-      "title": "Yeni Proje 5",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "",
-      "role": "",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "",
-      "cover": "images/proje-5/kapak.jpg",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": []
-    },
-    {
-      "id": "proje-4",
-      "title": "Yeni Proje 4",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "",
-      "role": "",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "",
-      "cover": "images/proje-4/kapak.jpg",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": []
-    },
-    {
-      "id": "proje-3",
-      "title": "Yeni Proje 3",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "",
-      "role": "",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "",
-      "cover": "images/proje-3/kapak.jpg",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": []
-    },
-    {
-      "id": "proje-2",
-      "title": "Yeni Proje 2",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "",
-      "role": "",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "",
-      "cover": "images/proje-2/kapak.jpg",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": []
-    },
     {
       "id": "kafe-kimligi",
       "title": "Moka Kafe Marka Kimliği",
