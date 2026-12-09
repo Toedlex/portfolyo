@@ -12,6 +12,10 @@
   --shadow:0 14px 34px -14px rgba(0,0,0,.7);
   --grid-line:rgba(255,255,255,.06); --grid-major:rgba(255,255,255,.1);
 }
+[data-theme="dark"] .hero-title,.hero-lead{
+  font-family: 'DotGothic16', monospace;
+  font-weight: 540;
+}
 [data-grid="off"]{--grid-img:none}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
