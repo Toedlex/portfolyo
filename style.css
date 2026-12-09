@@ -251,10 +251,37 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 .photo.has video {
   display: block;
 }
-/* Akıllı İletişim Modülü */
+/* İletişim Bölümü & Akıllı İletişim Paneli */
+.contact {
+  padding: 72px 0;
+}
+
+.contact-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.contact-info h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.contact-info p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  opacity: 0.82;
+}
+
 .smart-contact {
-  max-width: 780px;
-  margin: 64px auto 0;
+  width: 100%;
+  margin: 0;
   padding: 24px;
   border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
   border-radius: 18px;
@@ -272,7 +299,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
 
 .sc-title {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
 }
 
 .sc-status {
@@ -398,10 +425,10 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
   text-decoration: underline;
 }
 
-@media (max-width: 640px) {
-  .smart-contact {
-    margin: 44px 12px 0;
-    padding: 18px;
+@media (max-width: 860px) {
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .sc-email-copy {
