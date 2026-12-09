@@ -25,6 +25,72 @@ const SITE = {
   },
   "projects": [
     {
+      "id": "proje-4",
+      "title": "Yeni Proje 4",
+      "category": "logo",
+      "categoryName": "Logo & Marka",
+      "year": "2026",
+      "client": "",
+      "role": "",
+      "tools": [
+        "Illustrator"
+      ],
+      "summary": "",
+      "cover": "images/proje-4/kapak.jpg",
+      "ratio": "r-sq",
+      "likes": 0,
+      "colors": [
+        "#e4572e",
+        "#f59e0b"
+      ],
+      "tags": [],
+      "blocks": []
+    },
+    {
+      "id": "proje-3",
+      "title": "Yeni Proje 3",
+      "category": "logo",
+      "categoryName": "Logo & Marka",
+      "year": "2026",
+      "client": "",
+      "role": "",
+      "tools": [
+        "Illustrator"
+      ],
+      "summary": "",
+      "cover": "images/proje-3/kapak.jpg",
+      "ratio": "r-sq",
+      "likes": 0,
+      "colors": [
+        "#e4572e",
+        "#f59e0b"
+      ],
+      "tags": [],
+      "blocks": []
+    },
+    {
+      "id": "proje-2",
+      "title": "Yeni Proje 2",
+      "category": "logo",
+      "categoryName": "Logo & Marka",
+      "year": "2026",
+      "client": "",
+      "role": "",
+      "tools": [
+        "Illustrator"
+      ],
+      "summary": "",
+      "cover": "images/proje-2/kapak.jpg",
+      "ratio": "r-sq",
+      "likes": 0,
+      "colors": [
+        "#e4572e",
+        "#f59e0b"
+      ],
+      "tags": [],
+      "blocks": []
+    },
+    {
       "id": "kafe-kimligi",
       "title": "Moka Kafe Marka Kimliği",
       "category": "logo",
