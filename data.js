@@ -25,18 +25,18 @@ const SITE = {
   },
   "projects": [
     {
-      "id": "proje-1",
-      "title": "deneme",
+      "id": "logo-tasarimi",
+      "title": "logo",
       "category": "logo",
       "categoryName": "Logo & Marka",
       "year": "2026",
-      "client": "asd",
-      "role": "asdasdasd",
+      "client": "asdasdasd",
+      "role": "asdasd",
       "tools": [
         "Illustrator"
       ],
-      "summary": "asd",
-      "cover": "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+      "summary": "asdzsdasdasdasdasd",
+      "cover": "images/proje-1/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
       "ratio": "r-sq",
       "likes": 0,
       "colors": [
@@ -46,10 +46,23 @@ const SITE = {
       "tags": [],
       "blocks": [
         {
+          "type": "text",
+          "title": "asd",
+          "text": "asdads"
+        },
+        {
           "type": "image",
-          "src": "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+          "src": "images/logo-tasarimi/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
           "ratio": "r-wide",
-          "caption": ""
+          "caption": "asdasd"
+        },
+        {
+          "type": "grid",
+          "images": [
+            "images/logo-tasarimi/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+            "images/logo-tasarimi/a6b64dac6f6ab76f6c3f9e68affd40df.jpg"
+          ],
+          "ratio": "r-sq"
         }
       ]
     }
