@@ -25,59 +25,46 @@ const SITE = {
   },
   "projects": [
     {
-      "id": "proje-2",
-      "title": "Yeni Proje 2",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "",
-      "role": "",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "",
-      "cover": "",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": []
-    },
-    {
       "id": "deneme",
-      "title": "asdasd",
+      "title": "deneme",
       "category": "logo",
       "categoryName": "Logo & Marka",
       "year": "2026",
-      "client": "asd",
-      "role": "asd",
+      "client": "asdasd",
+      "role": "asdsad",
       "tools": [
         "Illustrator"
       ],
       "summary": "asd",
-      "cover": "",
-      "ratio": "r-sq",
+      "cover": "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+      "ratio": "r-poster",
       "likes": 0,
       "colors": [
         "#e4572e",
         "#f59e0b"
       ],
-      "tags": [],
+      "tags": [
+        "p",
+        "g",
+        "g",
+        "g",
+        "g",
+        "ga",
+        "a",
+        "s"
+      ],
       "blocks": [
         {
           "type": "image",
           "src": "",
           "ratio": "r-wide",
-          "caption": "asdasd"
+          "caption": "asdasdasfdafasdsaasdasdasdasdasdasd"
         },
         {
           "type": "grid",
           "images": [
-            "",
-            ""
+            "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+            "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg"
           ],
           "ratio": "r-sq"
         }
