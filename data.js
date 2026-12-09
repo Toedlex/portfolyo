@@ -25,138 +25,37 @@ const SITE = {
   },
   "projects": [
     {
-      "id": "proje-4",
-      "title": "deneme",
+      "id": "deneme",
+      "title": "asdasd",
       "category": "logo",
       "categoryName": "Logo & Marka",
       "year": "2026",
-      "client": "",
-      "role": "",
+      "client": "asd",
+      "role": "asd",
       "tools": [
         "Illustrator"
       ],
-      "summary": "",
+      "summary": "asd",
       "cover": "",
       "ratio": "r-sq",
       "likes": 0,
       "colors": [
         "#e4572e",
-        "#f59e0b",
-        "#15d14d"
+        "#f59e0b"
       ],
       "tags": [],
       "blocks": [
         {
-          "type": "text",
-          "title": "deneme",
-          "text": "deneme"
-        },
-        {
           "type": "image",
           "src": "",
           "ratio": "r-wide",
-          "caption": ""
+          "caption": "asdasd"
         },
         {
           "type": "grid",
           "images": [
             "",
             ""
-          ],
-          "ratio": "r-sq"
-        }
-      ]
-    },
-    {
-      "id": "proje-3",
-      "title": "Yeni Proje 3",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "",
-      "role": "",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "",
-      "cover": "images/proje-3/kapak.jpg",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": []
-    },
-    {
-      "id": "proje-2",
-      "title": "Yeni Proje 2",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "",
-      "role": "",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "",
-      "cover": "images/proje-2/kapak.jpg",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": []
-    },
-    {
-      "id": "kafe-kimligi",
-      "title": "Moka Kafe Marka Kimliği",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2025",
-      "client": "Moka Kafe",
-      "role": "Marka Kimliği, Logo, Menü",
-      "tools": [
-        "Illustrator",
-        "Photoshop",
-        "InDesign"
-      ],
-      "summary": "Mahalle kafesi için sıcak, samimi ve akılda kalıcı bir marka kimliği tasarladım.",
-      "cover": "images/kafe/kapak.jpg",
-      "ratio": "r-sq",
-      "likes": 128,
-      "colors": [
-        "#6f4e37",
-        "#e4572e",
-        "#f4f1ea",
-        "#2e4057"
-      ],
-      "tags": [
-        "Logo",
-        "Marka",
-        "Kafe",
-        "Menü"
-      ],
-      "blocks": [
-        {
-          "type": "text",
-          "title": "Brief",
-          "text": "Moka Kafe, mahalle kültürünü modern bir dille buluşturmak istiyordu."
-        },
-        {
-          "type": "image",
-          "src": "images/kafe/1.jpg",
-          "ratio": "r-wide",
-          "caption": "Ana logo ve varyasyonları"
-        },
-        {
-          "type": "grid",
-          "images": [
-            "images/kafe/2.jpg",
-            "images/kafe/3.jpg"
           ],
           "ratio": "r-sq"
         }
