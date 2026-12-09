@@ -25,7 +25,7 @@ const SITE = {
   },
   "projects": [
     {
-      "id": "d",
+      "id": "deneme",
       "title": "deneme",
       "category": "logo",
       "categoryName": "Logo & Marka",
@@ -36,7 +36,7 @@ const SITE = {
         "Illustrator"
       ],
       "summary": "asd",
-      "cover": "images/proje-1/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+      "cover": "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
       "ratio": "r-sq",
       "likes": 0,
       "colors": [
@@ -47,7 +47,7 @@ const SITE = {
       "blocks": [
         {
           "type": "image",
-          "src": "images/proje-1/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+          "src": "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
           "ratio": "r-wide",
           "caption": ""
         }
