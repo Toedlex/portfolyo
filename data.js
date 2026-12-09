@@ -1,6 +1,6 @@
 const SITE = {
   "email": "ahmetnecdetz@gmail.com",
-  "profile": "",
+  "profile": "images/profil.jpeg",
   "social": {
     "behance": "https://www.behance.net/ahmetnecdett",
     "instagram": "https://www.instagram.com/ahmetnecdett"
@@ -25,48 +25,31 @@ const SITE = {
   },
   "projects": [
     {
-      "id": "deneme",
+      "id": "d",
       "title": "deneme",
       "category": "logo",
       "categoryName": "Logo & Marka",
       "year": "2026",
-      "client": "asdasd",
-      "role": "asdsad",
+      "client": "asd",
+      "role": "asdasdasd",
       "tools": [
         "Illustrator"
       ],
       "summary": "asd",
-      "cover": "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
-      "ratio": "r-poster",
+      "cover": "images/proje-1/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+      "ratio": "r-sq",
       "likes": 0,
       "colors": [
         "#e4572e",
         "#f59e0b"
       ],
-      "tags": [
-        "p",
-        "g",
-        "g",
-        "g",
-        "g",
-        "ga",
-        "a",
-        "s"
-      ],
+      "tags": [],
       "blocks": [
         {
           "type": "image",
-          "src": "",
+          "src": "images/proje-1/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
           "ratio": "r-wide",
-          "caption": "asdasdasfdafasdsaasdasdasdasdasdasd"
-        },
-        {
-          "type": "grid",
-          "images": [
-            "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
-            "images/deneme/a6b64dac6f6ab76f6c3f9e68affd40df.jpg"
-          ],
-          "ratio": "r-sq"
+          "caption": ""
         }
       ]
     }
