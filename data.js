@@ -1,6 +1,6 @@
 const SITE = {
   "email": "ahmetnecdetz@gmail.com",
-  "profile": "images/profil.jpg",
+  "profile": "",
   "social": {
     "behance": "https://www.behance.net/ahmetnecdett",
     "instagram": "https://www.instagram.com/ahmetnecdett"
@@ -24,6 +24,28 @@ const SITE = {
     "hint": "basılı tut ve çiz"
   },
   "projects": [
+    {
+      "id": "proje-2",
+      "title": "Yeni Proje 2",
+      "category": "logo",
+      "categoryName": "Logo & Marka",
+      "year": "2026",
+      "client": "",
+      "role": "",
+      "tools": [
+        "Illustrator"
+      ],
+      "summary": "",
+      "cover": "",
+      "ratio": "r-sq",
+      "likes": 0,
+      "colors": [
+        "#e4572e",
+        "#f59e0b"
+      ],
+      "tags": [],
+      "blocks": []
+    },
     {
       "id": "deneme",
       "title": "asdasd",
