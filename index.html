@@ -167,14 +167,27 @@
     </div>
   </div>
 </section>
-<section id="contact" class="contact">
-  <div class="contact-inner">
-    <div class="contact-info">
-      <h2>Birlikte güzel bir şey tasarlayalım</h2>
-      <p>Yeni bir marka kimliği, afiş, ambalaj veya dijital çalışma fikrin varsa sağdaki hızlı seçimlerden brief taslağını oluşturup tek tıkla bana iletebilirsin.</p>
+<section id="smart-contact" class="smart-contact" aria-label="Akıllı İletişim"></section>
+<section id="contact">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div>
+        <div class="eyebrow">İletişim</div>
+        <h2 class="serif" style="margin-bottom:0">Birlikte güzel bir şey tasarlayalım</h2>
+        <p>Markan için yeni bir kimlik ya da özel bir proje mi düşünüyorsun? Mesaj bırak, en kısa sürede döneyim.</p>
+        <div class="socials">
+          <a class="btn" id="lnk-mail" href="#"><svg><use href="#i-mail"/></svg> E-posta</a>
+          <a class="btn" id="lnk-behance" href="#" target="_blank" rel="noopener">Behance</a>
+          <a class="btn" id="lnk-insta" href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <form id="form">
+        <input type="text" id="name" placeholder="Adın" required>
+        <input type="email" id="email" placeholder="E-posta adresin" required>
+        <textarea id="msg" placeholder="Projeni kısaca anlat" required></textarea>
+        <button class="btn primary" type="submit">Mesajı Gönder</button>
+      </form>
     </div>
-
-    <div id="smart-contact" class="smart-contact" aria-label="Akıllı İletişim"></div>
   </div>
 </section>
 </main>
