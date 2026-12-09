@@ -12,6 +12,22 @@ const SITE = {
     "lead": "Markalar için sade, güçlü ve akılda kalan görsel kimlikler tasarlıyorum: logo, afiş, ambalaj ve dijital çalışmalar.",
     "meta": "ans · Grafik Tasarımcı · Tekirdağ"
   },
+  "contact": {
+    "available": false,
+    "statusOpen": "Yeni projelere açık",
+    "statusClosed": "Şu an sınırlı müsait",
+    "topics": [
+      "Logo & Marka",
+      "Afiş",
+      "Ambalaj",
+      "Sosyal Medya"
+    ],
+    "timelines": [
+      "Acil",
+      "Bu ay",
+      "Esnek"
+    ]
+  },
   "paint": {
     "colors": [
       "#e4572e",
