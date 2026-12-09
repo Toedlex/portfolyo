@@ -26,7 +26,7 @@ const SITE = {
   "projects": [
     {
       "id": "proje-4",
-      "title": "Yeni Proje 4",
+      "title": "deneme",
       "category": "logo",
       "categoryName": "Logo & Marka",
       "year": "2026",
@@ -36,15 +36,36 @@ const SITE = {
         "Illustrator"
       ],
       "summary": "",
-      "cover": "images/proje-4/kapak.jpg",
+      "cover": "",
       "ratio": "r-sq",
       "likes": 0,
       "colors": [
         "#e4572e",
-        "#f59e0b"
+        "#f59e0b",
+        "#15d14d"
       ],
       "tags": [],
-      "blocks": []
+      "blocks": [
+        {
+          "type": "text",
+          "title": "deneme",
+          "text": "deneme"
+        },
+        {
+          "type": "image",
+          "src": "",
+          "ratio": "r-wide",
+          "caption": ""
+        },
+        {
+          "type": "grid",
+          "images": [
+            "",
+            ""
+          ],
+          "ratio": "r-sq"
+        }
+      ]
     },
     {
       "id": "proje-3",
