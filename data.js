@@ -13,7 +13,7 @@ const SITE = {
     "meta": "ans · Grafik Tasarımcı · Tekirdağ"
   },
   "contact": {
-    "available": false,
+    "available": true,
     "statusOpen": "Yeni projelere açık",
     "statusClosed": "Şu an sınırlı müsait",
     "topics": [
