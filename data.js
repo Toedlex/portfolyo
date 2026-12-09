@@ -25,28 +25,6 @@ const SITE = {
   },
   "projects": [
     {
-      "id": "proje-2",
-      "title": "Yeni Proje 2",
-      "category": "logo",
-      "categoryName": "Logo & Marka",
-      "year": "2026",
-      "client": "asd",
-      "role": "asd",
-      "tools": [
-        "Illustrator"
-      ],
-      "summary": "asdasd",
-      "cover": "images/proje-2/AVATARBNE.PNG",
-      "ratio": "r-sq",
-      "likes": 0,
-      "colors": [
-        "#e4572e",
-        "#f59e0b"
-      ],
-      "tags": [],
-      "blocks": []
-    },
-    {
       "id": "logo-tasarimi",
       "title": "logo",
       "category": "logo",
