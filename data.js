@@ -25,18 +25,18 @@ const SITE = {
   },
   "projects": [
     {
-      "id": "logo-tasarimi",
-      "title": "logo",
+      "id": "proje-1",
+      "title": "Yeni Proje 1",
       "category": "logo",
       "categoryName": "Logo & Marka",
       "year": "2026",
-      "client": "asdasdasd",
-      "role": "asdasd",
+      "client": "",
+      "role": "",
       "tools": [
         "Illustrator"
       ],
-      "summary": "asdzsdasdasdasdasd",
-      "cover": "images/proje-1/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
+      "summary": "",
+      "cover": "",
       "ratio": "r-sq",
       "likes": 0,
       "colors": [
@@ -44,27 +44,7 @@ const SITE = {
         "#f59e0b"
       ],
       "tags": [],
-      "blocks": [
-        {
-          "type": "text",
-          "title": "asd",
-          "text": "asdads"
-        },
-        {
-          "type": "image",
-          "src": "images/logo-tasarimi/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
-          "ratio": "r-wide",
-          "caption": "asdasd"
-        },
-        {
-          "type": "grid",
-          "images": [
-            "images/logo-tasarimi/a6b64dac6f6ab76f6c3f9e68affd40df.jpg",
-            "images/logo-tasarimi/a6b64dac6f6ab76f6c3f9e68affd40df.jpg"
-          ],
-          "ratio": "r-sq"
-        }
-      ]
+      "blocks": []
     }
   ]
 };
