@@ -58,7 +58,11 @@ nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .paint-hint.gone{opacity:0}
 .blend{color:#fff;mix-blend-mode:difference}
 .hero-title{font-size:clamp(52px,21vw,270px);font-weight:800;line-height:.9;letter-spacing:-.06em;margin:0 0 0 -.04em}
-.hero-lead{max-width:560px;font-size:clamp(1.02rem,1.6vw,1.2rem);line-height:1.55;margin-top:22px;font-weight:500}
+[data-theme="dark"] .hero-lead {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  line-height: 1.3;
+}
 .hero-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px}
 .paint-clear{margin-left:auto}
 .hero-meta{font-size:.92rem;font-weight:500}
