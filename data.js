@@ -25,7 +25,7 @@ const SITE = {
   },
   "projects": [
     {
-      "id": "deneme",
+      "id": "proje-1",
       "title": "deneme",
       "category": "logo",
       "categoryName": "Logo & Marka",
