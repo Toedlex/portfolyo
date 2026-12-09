@@ -398,3 +398,189 @@ $('#form').addEventListener('submit', e => {
 });
 
 $('#year').textContent = new Date().getFullYear();
+/* Akıllı İletişim Modülü */
+(function initSmartContact() {
+  const container = document.getElementById("smart-contact");
+  if (!container || typeof SITE === "undefined") return;
+
+  const contactCfg = SITE.contact || {};
+  const isAvailable = contactCfg.available !== false;
+  const statusText = isAvailable
+    ? (contactCfg.statusOpen || "Yeni projelere açık")
+    : (contactCfg.statusClosed || "Şu an sınırlı müsait");
+
+  const topics = Array.isArray(contactCfg.topics) && contactCfg.topics.length
+    ? contactCfg.topics
+    : ["Logo & Marka", "Afiş", "Ambalaj", "Sosyal Medya"];
+
+  const timelines = Array.isArray(contactCfg.timelines) && contactCfg.timelines.length
+    ? contactCfg.timelines
+    : ["Acil", "Bu ay", "Esnek"];
+
+  const email = SITE.email || "";
+  const state = {
+    selectedTopics: [topics[0]].filter(Boolean),
+    selectedTimeline: timelines[1] || timelines[0] || "",
+    note: ""
+  };
+
+  function buildBriefText() {
+    const parts = ["Merhaba"];
+    if (state.selectedTopics.length) {
+      parts.push(`${state.selectedTopics.join(", ")} konusunda görüşmek istiyorum`);
+    } else {
+      parts.push("bir proje hakkında görüşmek istiyorum");
+    }
+    let msg = `${parts.join(", ")}.`;
+    if (state.selectedTimeline) {
+      msg += ` Tahmini zaman: ${state.selectedTimeline}.`;
+    }
+    if (state.note.trim()) {
+      msg += ` Not: ${state.note.trim()}`;
+    }
+    return msg;
+  }
+
+  function buildMailtoHref() {
+    const subject = state.selectedTopics.length
+      ? `Proje Talebi — ${state.selectedTopics.join(", ")}`
+      : "Proje Talebi — Portfolyo";
+    const body = buildBriefText();
+    return `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function notify(msg) {
+    if (typeof window.showToast === "function") {
+      window.showToast(msg);
+      return;
+    }
+    const existing = document.querySelector(".sc-toast-fallback");
+    if (existing) existing.remove();
+    const el = document.createElement("div");
+    el.className = "sc-toast-fallback";
+    el.textContent = msg;
+    el.style.cssText =
+      "position:fixed;bottom:20px;right:20px;z-index:9999;padding:10px 14px;border-radius:10px;background:#111;color:#fff;font-size:.85rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2400);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => notify(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    notify(successMsg);
+  }
+
+  container.innerHTML = `
+    <div class="sc-head">
+      <h2 class="sc-title">Hızlı İletişim & Brief Taslağı</h2>
+      <span class="sc-status ${isAvailable ? "" : "is-closed"}">${statusText}</span>
+    </div>
+
+    <div class="sc-group">
+      <span class="sc-label">İlgilendiğin iş türü (birden fazla seçebilirsin)</span>
+      <div class="sc-chips" id="sc-topics">
+        ${topics.map((t) => {
+          const active = state.selectedTopics.includes(t);
+          return `<button type="button" class="sc-chip ${active ? "is-active" : ""}" data-topic="${t.replace(/"/g, "&quot;")}">${t}</button>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="sc-group">
+      <span class="sc-label">Tahmini zaman</span>
+      <div class="sc-chips" id="sc-timelines">
+        ${timelines.map((tl) => {
+          const active = state.selectedTimeline === tl;
+          return `<button type="button" class="sc-chip ${active ? "is-active" : ""}" data-timeline="${tl.replace(/"/g, "&quot;")}">${tl}</button>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="sc-group">
+      <label class="sc-label" for="sc-note">Kısa not (isteğe bağlı)</label>
+      <input type="text" id="sc-note" class="sc-input" placeholder="Örn: Yeni marka kimliği ve lansman afişi lazım">
+    </div>
+
+    <div class="sc-group" style="margin-bottom:0">
+      <label class="sc-label" for="sc-preview">Hazır mesaj taslağı</label>
+      <textarea id="sc-preview" class="sc-preview" readonly></textarea>
+    </div>
+
+    <div class="sc-actions">
+      <a id="sc-mailto" class="sc-btn primary" href="#">Mail İstemcisinde Aç</a>
+      <button type="button" id="sc-copy-draft" class="sc-btn">Taslağı Kopyala</button>
+      ${email ? `<button type="button" id="sc-copy-email" class="sc-email-copy" title="E-postayı kopyala">${email}</button>` : ""}
+    </div>
+  `;
+
+  const previewEl = container.querySelector("#sc-preview");
+  const mailtoEl = container.querySelector("#sc-mailto");
+  const noteEl = container.querySelector("#sc-note");
+
+  function syncDraft() {
+    previewEl.value = buildBriefText();
+    if (email) {
+      mailtoEl.href = buildMailtoHref();
+    } else {
+      mailtoEl.removeAttribute("href");
+    }
+  }
+
+  container.querySelectorAll("[data-topic]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.topic;
+      const idx = state.selectedTopics.indexOf(val);
+      if (idx >= 0) {
+        state.selectedTopics.splice(idx, 1);
+      } else {
+        state.selectedTopics.push(val);
+      }
+      btn.classList.toggle("is-active");
+      syncDraft();
+    });
+  });
+
+  container.querySelectorAll("[data-timeline]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset.timeline;
+      state.selectedTimeline = state.selectedTimeline === val ? "" : val;
+      container.querySelectorAll("[data-timeline]").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.timeline === state.selectedTimeline);
+      });
+      syncDraft();
+    });
+  });
+
+  noteEl.addEventListener("input", () => {
+    state.note = noteEl.value;
+    syncDraft();
+  });
+
+  container.querySelector("#sc-copy-draft").addEventListener("click", () => {
+    copyText(buildBriefText(), "Brief taslağı panoya kopyalandı");
+  });
+
+  const copyEmailBtn = container.querySelector("#sc-copy-email");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", () => {
+      copyText(email, "E-posta adresi kopyalandı");
+    });
+  }
+
+  syncDraft();
+})();
