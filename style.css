@@ -410,3 +410,54 @@ footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color
     text-align: left;
   }
 }
+/* Illustrator Type Bounding Box (Sabit Beyaz) */
+.ai-type-box {
+  position: relative;
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid #ffffff;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.ai-type-box > h1,
+.ai-type-box > .hero-title,
+.ai-type-box > #hero-title {
+  margin: 0;
+  line-height: 1.05;
+}
+
+/* 8 Adet Vektör Tutamaç Karesi */
+.ai-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.ai-handle.tl { top: -4px; left: -4px; }
+.ai-handle.tm { top: -4px; left: 50%; transform: translateX(-50%); }
+.ai-handle.tr { top: -4px; right: -4px; }
+
+.ai-handle.ml { top: 50%; left: -4px; transform: translateY(-50%); }
+.ai-handle.mr { top: 50%; right: -4px; transform: translateY(-50%); }
+
+.ai-handle.bl { bottom: -4px; left: -4px; }
+.ai-handle.bm { bottom: -4px; left: 50%; transform: translateX(-50%); }
+.ai-handle.br { bottom: -4px; right: -4px; }
+
+/* Sağ alt Illustrator Out-Port (metin kutusu çıkış karesi) */
+.ai-port {
+  position: absolute;
+  right: -5px;
+  bottom: 14px;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border: 1px solid #111111;
+  box-sizing: border-box;
+  pointer-events: none;
+}
