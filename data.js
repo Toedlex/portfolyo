@@ -1,6 +1,6 @@
 const SITE = {
   "email": "ahmetnecdetz@gmail.com",
-  "profile": "images/profil.jpeg",
+  "profile": "images/Gemini_Generated_Image_d7v255d7v255d7v2.jpeg",
   "social": {
     "behance": "https://www.behance.net/ahmetnecdett",
     "instagram": "https://www.instagram.com/ahmetnecdett"
